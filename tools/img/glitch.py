@@ -63,12 +63,18 @@ if __name__=='__main__':
     rng=np.random.default_rng(1)
     a=np.asarray(Image.open(S+'old-sticker.webp').convert('RGBA').crop((0,0,820,1180))).astype(np.float32)/255
     r,gg,b,al=[a[...,i] for i in range(4)]
-    rho=np.clip((r-(gg+b)/2)/.75,0,1); g=np.where(rho<.85,np.clip((r-rho)/(1-np.minimum(rho,.85)),0,1),.35); g=np.where(rho>.05,g,(r+gg+b)/3)
+    rho=np.clip((r-(gg+b)/2)/.75,0,1); g=np.minimum(gg,b)*(1+.85*rho)   # the red tint sits in R only, the real hair is intact in G and B
     acc=((np.arange(a.shape[0])[:,None]>620)*rho)
     m=Image.fromarray((al*255).astype(np.uint8)); P=60; big=Image.new('L',(m.width+P,m.height+P),0); big.paste(m,(0,P//2)); d=np.asarray(big).copy(); d[:,m.width:]=d[:,m.width-1:m.width]; d[m.height+P//2:]=d[m.height+P//2-1]
     e=Image.fromarray(d)
     for _ in range(9): e=e.filter(ImageFilter.MinFilter(5))          # the old white outline goes away
     al2=blur(np.asarray(e).astype(np.float32)/255,1)[P//2:P//2+a.shape[0],:a.shape[1]]
+    # the old white outline also filled the gaps under the ears, where shrinking the edge cannot reach it
+    M=((al>.5)&~((np.minimum(np.minimum(r,gg),b)>.62)&(rho<.12))).astype(np.uint8)*255; M[:215]=np.where(al[:215]>.02,255,0); M[500:]=255
+    from PIL import ImageDraw
+    F=Image.fromarray(M).copy(); ImageDraw.floodfill(F,(2,320),128); ImageDraw.floodfill(F,(F.width-3,320),128)
+    gap=np.asarray(F)==128; gap=np.asarray(Image.fromarray((gap*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)))>127; gap[:215]=False; gap[500:]=False
+    al2=np.minimum(al2,1-blur(gap.astype(np.float32),1))
     g=copy_tone(np.clip(g,0,1)**.85,rng)
     sl=[[(58,92,46),(560,592,-70),(700,748,64),(1010,1040,-50)],
         [(58,92,-34),(620,644,84),(820,880,-72),(1010,1040,70)],
@@ -93,7 +99,7 @@ if __name__=='__main__':
                 l=int((abs(dx)*1.5+40)*r2.uniform(.3,1)); a0,b0=(e-6,min(e+l,ww+2*pad)) if dx>0 else (max(e-l,0),e+6)
                 R[y:y+5,a0:b0,:3]=[255,74,28] if r2.random()<.6 else [246,241,233]; R[y:y+5,a0:b0,3]=255
         out.append(R.clip(0,255).astype(np.uint8))
-    sheet(out,'back-glitch.webp',900)  # then quantized to back-glitch.png (24 colours)
+    sheet(out,'back-glitch.webp',900)
     ink('sit.jpg',(0,1380,700,1990),(760,660),'ink-rock.png',3,.02)
     ink('back.jpg',(0,1300,560,1990),(620,764),'ink-stones.png',4,.0)
     ink('sit.jpg',(0,120,1126,560),(1100,430),'ink-sky.png',5,-.03,40)
