@@ -280,7 +280,15 @@ def person():
         'alternateName': ['Илья Батаев', 'Батаев Илья', 'Ilya Bataev', 'Bataevk'], 'url': f'{SITE}/', 'image': f'{SITE}/assets/img/og.jpg',
         'jobTitle': L('AI-разработчик', 'AI Engineer'), 'description': DESC[LANG],
         'worksFor': org('Okkam'), 'affiliation': [org('Foolore', FL), org('I&I Technologies')],
-        'alumniOf': {'@type': 'CollegeOrUniversity', 'name': L('Университет «Дубна»', 'Dubna State University')},
+        'alumniOf': {'@type': 'CollegeOrUniversity', 'name': L('Государственный университет «Дубна»', 'Dubna State University'), 'url': 'https://uni-dubna.ru/'},
+        'hasCredential': [
+            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'degree', 'name': L('Диплом бакалавра с отличием, информатика и вычислительная техника', 'Bachelor’s degree with honors, computer science'),
+             'recognizedBy': {'@type': 'CollegeOrUniversity', 'name': L('Государственный университет «Дубна»', 'Dubna State University')}},
+            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'certificate', 'name': L('Профессиональная переподготовка: анализ больших данных', 'Professional retraining: big data analysis'),
+             'recognizedBy': {'@type': 'CollegeOrUniversity', 'name': L('МФТИ', 'MIPT')}}],
+        'award': [L('Финалист всероссийского конкурса «Я — профессионал», 2025: искусственный интеллект и программная инженерия', 'Finalist of the all-Russian contest “I am a Professional”, 2025: AI and software engineering'),
+                  L('Победитель хакатона DubnaTECH, 2024', 'Winner of the DubnaTECH hackathon, 2024'),
+                  L('Финалист олимпиады «Волга-IT», 2023: ИИ и анализ данных', 'Finalist of the Volga-IT olympiad, 2023: AI and data analysis')],
         'knowsAbout': ['LangGraph', 'RAG', 'Multi-agent systems', 'LLM', 'Python', L('Разработка игр', 'Game development')],
         'sameAs': [GH, TG, YT]}}, ensure_ascii=False).replace('<', '\\u003c')
 
@@ -342,7 +350,7 @@ for LANG, A, path in (('ru', 'assets', 'index.html'), ('en', '../assets', 'en/in
     put(path, re.sub(r'\n *<!--.*?-->', '', page(), flags=re.S))   # comments stay in this file
 
 alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{page_url(l)}"/>' for h, l in (('ru', 'ru'), ('en', 'en'), ('x-default', 'en')))
-today = datetime.date.today().isoformat()
+today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()   # UTC, so the date is never in the future
 put('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
     + ''.join(f'\n  <url>\n    <loc>{page_url(l)}</loc>\n    <lastmod>{today}</lastmod>{alts}\n  </url>' for l in ('ru', 'en')) + '\n</urlset>\n')
 put('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
