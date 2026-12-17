@@ -17,9 +17,15 @@ def L(ru, en=None):
         return ru
     return f'<span class="lang-ru">{ru}</span><span class="lang-en">{en}</span>'
 
+# Title strips in em: top, bottom, then the x-shift in each of the three frames. The line box is 0.86em high.
+TITLE_STRIPS = [(-.3, .20, 0, 0, 0), (.20, .31, 0, -.13, 0), (.31, .53, 0, 0, 0), (.53, .63, .17, 0, -.11), (.63, 1.16, 0, 0, 0)]
+
 def gl(t):
-    # a title cut into three strips, the middle one slipped sideways
-    return f'<span class="sr">{t}</span>' + ''.join(f'<span class="gl g{i}" aria-hidden="true">{t}</span>' for i in (1, 2, 3))
+    out = f'<span class="sr">{t}</span>'
+    for top, bottom, a, b, c in TITLE_STRIPS:
+        move = f';--a:{a}em;--b:{b}em;--c:{c}em' if a or b or c else ''
+        out += f'<span class="gl{" m" if move else ""}" aria-hidden="true" style="--t:{top:g}em;--u:{.86 - bottom - .008:.3f}em{move}">{t}</span>'
+    return out
 
 def head(ru, en):
     return f'<header class="sec-head"><h2>{L(gl(ru), gl(en))}</h2></header>'
