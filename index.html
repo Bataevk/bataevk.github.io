@@ -1,1042 +1,238 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Илья Батаев | AI Engineer</title>
-    <meta name="description" content="Портфолио Ильи Батаева, ML-инженера. Опыт в RAG-системах, мультиагентных платформах и гибридных базах знаний.">
-    <!-- meta image -->
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/106013347?v=4">
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    
-    <!-- Font Awesome (for icons) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            /* Theme Configured for Space Black Aesthetics & High-fidelity Translucency */
-            --bg-color-dark: #050508;
-            --text-color-dark: #e0e0e0;
-            --header-color-dark: #ffffff;
-            --primary-color-dark: #ff453a; /* Brighter Scarlet for High Contrast */
-            --card-bg-dark: rgba(255, 255, 255, 0.02);
-            --card-border-dark: rgba(255, 255, 255, 0.06);
-            --subtle-text-dark: #a0a0a0;
-        }
-
-        /* --- Default Dark Theme Setup --- */
-        body {
-            --bg-color: var(--bg-color-dark);
-            --text-color: var(--text-color-dark);
-            --header-color: var(--header-color-dark);
-            --primary-color: var(--primary-color-dark);
-            --card-bg: var(--card-bg-dark);
-            --card-border: var(--card-border-dark);
-            --subtle-text: var(--subtle-text-dark);
-
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color) !important;
-            color: var(--text-color);
-            transition: background-color 0.3s, color 0.3s;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            overflow-x: hidden;
-        }
-        
-        .bg-theme {
-            background-color: var(--bg-color) !important;
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-color); }
-        ::-webkit-scrollbar-thumb { background: #1e1e24; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #2e2e38; }
-
-        /* --- General & Typography --- */
-        h1, h2, h3, h4, h5 { font-family: 'Montserrat', sans-serif; color: var(--header-color); font-weight: 700; }
-        a { color: var(--primary-color); text-decoration: none; transition: all 0.2s ease-in-out; }
-        a:hover { color: var(--header-color); text-decoration: none; }
-        p { line-height: 1.6; }
-        
-        /* --- Layout: Poster Style --- */
-        .poster-layout {
-            display: flex;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 1;
-        }
-        
-        #poster-header {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            padding: 3rem 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background-color: rgba(5, 5, 8, 0.4); /* Glassmorphic transparency */
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-            border-right: 1px solid rgba(255, 255, 255, 0.06);
-            z-index: 10;
-        }
-        #content-main {
-            padding: 3rem 2rem;
-            padding-left: 2rem;
-        }
-
-        /* Responsive layout */
-        @media (max-width: 991.98px) {
-            #poster-header {
-                position: static;
-                height: auto;
-                padding-bottom: 2rem;
-                border-right: none;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-                background-color: rgba(5, 5, 8, 0.5);
-                backdrop-filter: blur(2px);
-                -webkit-backdrop-filter: blur(2px);
-            }
-            #content-main, #poster-header {
-                padding: 2rem 1.5rem;
-            }
-        }
-
-        /* --- Left Poster Panel --- */
-        .profile-img {
-            width: 120px;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 3px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
-        }
-        #poster-header h1 { font-size: 2.5rem; margin-top: 1.5rem; }
-        #poster-header .lead { color: var(--text-color); font-size: 1.1rem; }
-        #poster-header .bio { color: var(--subtle-text); font-size: 0.95rem; line-height: 1.7; }
-
-        /* --- Language Switcher (Fixed Floating Element) --- */
-        .lang-switch-container {
-            position: fixed;
-            right: 2rem;
-            top: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            background: none !important;
-            border: none !important;
-            padding: 0;
-            margin-bottom: 0;
-            z-index: 9999; /* Highest priority overlay */
-            pointer-events: auto;
-        }
-        .lang-btn {
-            background: none;
-            border: none;
-            color: var(--subtle-text);
-            font-weight: 700;
-            font-size: 0.85rem;
-            padding: 0.2rem 0.5rem;
-            cursor: pointer;
-            transition: color 0.3s ease, transform 0.2s ease;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.4);
-            letter-spacing: 0.5px;
-        }
-        .lang-btn:hover {
-            color: var(--header-color);
-            transform: translateY(-1px);
-        }
-        .lang-btn.active {
-            color: var(--primary-color);
-        }
-        .lang-divider {
-            color: rgba(255, 255, 255, 0.25);
-            font-size: 0.85rem;
-            user-select: none;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-        }
-        
-        @media (max-width: 575.98px) {
-            .lang-switch-container {
-                right: 1.25rem;
-                top: 1.25rem;
-            }
-        }
-
-        /* --- Cosmic Moon Background Grid --- */
-        .moon-bg-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-        .moon-texture-item {
-            position: absolute;
-            color: #ffffff;
-            opacity: 0.1; /* High fidelity aesthetic opacity */
-            font-size: 1.25rem;
-            pointer-events: none;
-            user-select: none;
-            will-change: transform;
-        }
-
-        /* --- iOS 26 High Fidelity Glassmorphism Cards --- */
-        .content-section h2 { margin-bottom: 1rem; }
-        .content-card {
-            background-color: #49494933 !important; /* Rich physical semi-transparent background */
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px; /* Smooth rounded corners */
-            padding: 1.75rem;
-            margin-bottom: 1.5rem;
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-            /* Double highlight box shadow for real physical glass bezel look */
-            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
-        }
-        .content-card:hover {
-            transform: translateY(-5px) scale(1.01);
-            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 0 20px 40px -15px rgba(255, 69, 58, 0.2);
-            border-color: rgba(255, 69, 58, 0.35);
-        }
-        .card-title { color: var(--header-color); font-size: 1.2rem; }
-        .card-meta { color: var(--subtle-text); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.5px; }
-        
-        /* --- Card Expansion Animation --- */
-        .content-card:has(.full-desc) {
-            cursor: pointer;
-        }
-        .short-desc, .full-desc {
-            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
-            overflow: hidden;
-        }
-        .full-desc {
-            max-height: 0;
-            opacity: 0;
-            transform: translateY(-15px);
-        }
-        .content-card.expanded .short-desc {
-            max-height: 0;
-            opacity: 0;
-            transform: translateY(15px);
-            margin-bottom: 0;
-        }
-        .content-card.expanded .full-desc {
-            max-height: 600px;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* --- Skill Badges --- */
-        .skills-group { margin-bottom: 1.5rem; }
-        .skills-group h4 { font-size: 0.9rem; color: var(--subtle-text); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
-        .skill-badge {
-            display: inline-block;
-            background-color: rgba(255, 255, 255, 0.02);
-            color: var(--primary-color);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            margin: 0.25rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.2s;
-        }
-        .skill-badge:hover {
-            background-color: rgba(255, 69, 58, 0.1);
-            transform: translateY(-2px);
-            border-color: rgba(255, 69, 58, 0.3);
-        }
-
-        /* --- Animations --- */
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-        }
-        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
-
-        /* --- Contact Links --- */
-        .contact-links a {
-            font-size: 1.5rem;
-            margin: 0 0.8rem;
-            color: var(--subtle-text);
-            transition: color 0.3s, transform 0.3s;
-        }
-        .contact-links a:hover {
-            color: var(--primary-color);
-            transform: scale(1.2);
-            text-decoration: none;
-        }
-
-        /* --- TABS STYLES --- */
-        .tabs-nav {
-            display: flex;
-            gap: 1.5rem;
-        }
-        .tab-link {
-            background: none;
-            border: none;
-            padding: 0.5rem 0.25rem;
-            margin-bottom: -1px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--subtle-text);
-            cursor: pointer;
-            transition: color 0.3s ease, border-color 0.3s ease;
-            border-bottom: 2px solid transparent;
-        }
-        .tab-link.active {
-            color: var(--primary-color);
-            border-bottom-color: var(--primary-color);
-        }
-        .tabs-content {
-            position: relative;
-            overflow-y: scroll;
-            overflow-x: hidden;
-            height: 90%;
-            scrollbar-width: none; /* Firefox */
-        }
-        .tabs-content::-webkit-scrollbar {
-            display: none; /* Safari & Chrome */
-        }
-        .tab-pane {
-            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
-            display: none;
-        }
-        .tab-pane.active {
-           display: block;
-        }
-
-        .tab-pane.exiting {
-            opacity: 0;
-            transform: translateX(-30px);
-        }
-        .tab-pane.entering {
-            opacity: 0;
-            transform: translateX(30px);
-        }
-
-        /* Transparent Header sticky backgrounds with Gradient Fade (Fog effect) */
-        .sticky-top.bg-theme {
-            background: linear-gradient(to bottom, #050508 35%, rgba(5, 5, 8, 0.9) 65%, rgba(5, 5, 8, 0) 100%) !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-            border-bottom: none !important;
-            padding-top: 1.5rem !important;
-            padding-bottom: 3.5rem !important; /* Space for cards to gracefully dissolve */
-            margin-top: -1.5rem !important; /* Offsets padding-top to keep alignment */
-            margin-bottom: 0 !important;
-            z-index: 10;
-            pointer-events: none; /* Allows clicking through the transparent bottom gradient */
-        }
-        
-        .sticky-top.bg-theme h2 {
-            pointer-events: auto; /* Keeps the title text interactive/selectable */
-        }
-
-        /* Utility classes for switching languages */
-        .lang-ru, .lang-en {
-            transition: opacity 0.15s ease-in-out;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Илья Батаев | AI Engineer</title>
+  <meta name="description" content="Илья Батаев: AI Engineer, основатель Foolore.ai, сооснователь I&amp;I Technologies, игры в разработке и YouTube-канал «Ленивая вафля».">
+  <meta property="og:title" content="Илья Батаев | AI Engineer">
+  <meta property="og:image" content="https://bataevk.github.io/assets/img/og.jpg">
+  <meta property="og:description" content="AI Engineer, основатель Foolore.ai, сооснователь I&amp;I Technologies. Стартапы, игры и YouTube.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d0c0b">
+  <link rel="preload" href="assets/fonts/fira-sans-extra-condensed-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></symbol>
+</svg>
 
-<!-- Floating Language Switcher -->
-<div class="lang-switch-container">
-    <button class="lang-btn" id="btn-ru" onclick="setLanguage('ru')">RU</button>
-    <span class="lang-divider">|</span>
-    <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
-</div>
+<header class="top">
+  <a class="logo" href="#top" aria-label="Наверх" data-en="Back to top"><span class="lang-ru">ИБ</span><span class="lang-en">IB</span></a>
+  <nav class="nav" aria-label="Разделы" data-en="Sections">
+    <a href="#startups"><span class="lang-ru">Стартапы</span><span class="lang-en">Startups</span></a>
+    <a href="#games"><span class="lang-ru">Игры</span><span class="lang-en">Games</span></a>
+    <a href="#youtube">YouTube</a>
+    <a href="#work"><span class="lang-ru">Опыт</span><span class="lang-en">Work</span></a>
+    <a href="#contact"><span class="lang-ru">Связь</span><span class="lang-en">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
 
-<div class="container-fluid">
-    <div class="poster-layout row">
+<main id="top">
 
-        <!-- ======================= LEFT POSTER PANEL ======================= -->
-        <header id="poster-header" class="col-lg-4 px-5 vh-100">
-            <div class="poster-intro d-flex flex-column align-items-center text-center h-100 justify-content-center">
-                <img src="https://avatars.githubusercontent.com/u/106013347?v=4" alt="Илья Батаев" class="profile-img fade-in-up">
-                
-                <h1 class="mt-4 fade-in-up" style="transition-delay: 100ms;">
-                    <span class="lang-ru">Батаев Илья</span>
-                    <span class="lang-en d-none">Ilya Bataev</span>
-                </h1>
-                
-                <p class="lead fade-in-up" style="transition-delay: 200ms;">AI Engineer</p>
-                
-                <p class="bio fade-in-up" style="transition-delay: 300ms;">
-                    <span class="lang-ru">Специализируюсь на создании сложных RAG-систем, мультиагентных платформ и гибридных баз знаний. Разрабатываю масштабируемые и эффективные AI-решения, которые приносят измеримую пользу бизнесу.</span>
-                    <span class="lang-en d-none">Specializing in building complex RAG systems, multi-agent platforms, and hybrid knowledge bases. I develop scalable and high-performance AI solutions that deliver measurable business value.</span>
-                </p>
-                
-                <div class="contact-links mt-4">
-                    <a href="https://github.com/Bataevk" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="mailto:botai.i@yandex.ru" title="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://t.me/bis_job" target="_blank" title="Telegram"><i class="fab fa-telegram"></i></a>
-                    <!-- GOOGLE DRIVE -->
-                    <a href="https://drive.google.com/drive/folders/1vX9Awkf_83Oz_TfGdN15URZUiTn4Z7JE?usp=sharing" target="_blank" title="Google Drive"><i class="fab fa-google-drive"></i></a>
-                </div>
-            </div>
-        </header>
-
-        <!-- ======================= RIGHT CONTENT PANEL ======================= -->
-        <main id="content-main" class="col-lg-8 vh-100 pt-lg-3">
-            
-            <!-- Tabs Navigation -->
-            <div class="tabs-nav fade-in-up py-3">
-                <button class="tab-link active" data-tab="hard-skills">Hard Skills</button>
-                <button class="tab-link" data-tab="personal">Personal</button>
-            </div>
-
-            <!-- Tabs Content -->
-            <div class="tabs-content sticky-top fade-in-up" style="transition-delay: 100ms;">
-                
-                <!-- Hard Skills Pane -->
-                <div id="hard-skills" class="tab-pane active">
-
-                    <!-- Experience Section -->
-                    <section id="experience" class="content-section mb-3 d-flex flex-column">
-                        <div class="fade-in-up sticky-top bg-theme py-3 mb-3 border-2 border-bottom">
-                            <h2 class="mb-1">
-                                <span class="lang-ru">Опыт работы</span>
-                                <span class="lang-en d-none">Work Experience</span>
-                            </h2>
-                            <p class="card-meta mb-0" data-time-total="experience" style="font-size:0.8rem;"></p>
-                        </div>
-
-                        <!-- Experience Card 1 -->
-                        <div class="content-card fade-in-up" style="transition-delay: 200ms;">
-                            <p class="card-meta" data-time="10.25-now"></p>
-                            <h3 class="card-title pb-2">
-                                <span class="lang-ru">Prompt-инженер | Okkam</span>
-                                <span class="lang-en d-none">Prompt Engineer | Okkam</span>
-                            </h3>
-                            <p class="mb-0">
-                                <span class="lang-ru">Проектирование и разработка систем искусственного интеллекта на основе LLM / AI-ботов.</span>
-                                <span class="lang-en d-none">Designing and developing artificial intelligence systems based on LLM / AI bots.</span>
-                            </p>
-                        </div>
-                        
-                        <!-- Experience Card 2 (Expandable) -->
-                        <div class="content-card fade-in-up" style="transition-delay: 100ms;">
-                            <p class="card-meta" data-time="06.24-05.25"></p>
-                            <h3 class="card-title pb-2">AI Architect & Team Lead | Nordavind</h3>
-                            
-                            <p class="mb-3 short-desc">
-                                <span class="lang-ru">Пришел в компанию как ведущий разработчик после победы в хакатоне. Быстро вырос до архитектора и лида AI-направления, где проектировал и внедрял сложные AI-решения.</span>
-                                <span class="lang-en d-none">Joined the company as a Lead Developer after winning a hackathon. Promptly promoted to AI Architect and Team Lead of the AI direction, designing and implementing complex AI solutions.</span>
-                            </p>
-                            
-                            <div class="full-desc">
-                                <h5>
-                                    <span class="lang-ru">Ключевые достижения:</span>
-                                    <span class="lang-en d-none">Key Achievements:</span>
-                                </h5>
-                                <ul>
-                                    <li>
-                                        <span class="lang-ru"><b>Виртуальный ассистент «Ask Handy»:</b> Спроектировал и возглавел разработку. Повысил точность ответов на 30% и снизил время ответа на 40% за счет оптимизации RAG-пайплайна.</span>
-                                        <span class="lang-en d-none"><b>«Ask Handy» Virtual Assistant:</b> Designed and led the development. Boosted answer accuracy by 30% and slashed response latency by 40% through RAG pipeline optimization.</span>
-                                    </li>
-                                    <li>
-                                        <span class="lang-ru"><b>Корпоративный поисковый ассистент:</b> Разработал RAG-архитектуру с query chains для анализа внутренних документов. Ускорил поиск информации для сотрудников на 60%.</span>
-                                        <span class="lang-en d-none"><b>Enterprise Search Assistant:</b> Built a RAG architecture leveraging query chains for internal documentation analysis. Sped up information retrieval for employees by 60%.</span>
-                                    </li>
-                                    <li>
-                                        <span class="lang-ru"><b>Руководство командой:</b> Сформировал и руководил командой из 3 разработчиков, внедрил практики код-ревью и CI/CD, что ускорило цикл разработки на 25%.</span>
-                                        <span class="lang-en d-none"><b>Team Leadership:</b> Built and managed a team of 3 developers, introduced code review practices and CI/CD pipelines, accelerating the development cycle by 25%.</span>
-                                    </li>
-                                </ul>
-                                <p class="mb-0">
-                                    <span class="lang-ru"><b>Стек:</b> LangGraph, RAG, Query Chains, Neo4j, ChromaDB, FastAPI, Docker.</span>
-                                    <span class="lang-en d-none"><b>Stack:</b> LangGraph, RAG, Query Chains, Neo4j, ChromaDB, FastAPI, Docker.</span>
-                                </p>
-                            </div>
-                        </div>
-                        
-                        <!-- Experience Card 3 -->
-                        <div class="content-card fade-in-up" style="transition-delay: 200ms;">
-                            <p class="card-meta" data-time="06.19-08.21"></p>
-                            <h3 class="card-title pb-2">
-                                <span class="lang-ru">Стажёр IT-отдела | Golibas Telecom</span>
-                                <span class="lang-en d-none">IT Intern | Golibas Telecom</span>
-                            </h3>
-                            <p class="mb-0">
-                                <span class="lang-ru">Получил первый практический опыт в IT. Помогал в поддержке сетевой инфраструктуры, освоил основы администрирования и написал первые скрипты на Python для автоматизации рутинных задач.</span>
-                                <span class="lang-en d-none">Acquired initial hands-on IT experience. Supported network infrastructure, mastered administration basics, and developed first automation scripts using Python.</span>
-                            </p>
-                        </div>
-                    </section>
-                    
-                    <!-- Education Section -->
-                    <section id="education" class="content-section mb-3 d-flex flex-column">
-                        <div class="fade-in-up sticky-top bg-theme py-3 mb-3 border-2 border-bottom">
-                            <h2 class="mb-1">
-                                <span class="lang-ru">Образование</span>
-                                <span class="lang-en d-none">Education</span>
-                            </h2>
-                        </div>
-                        <div class="content-card fade-in-up" style="transition-delay: 100ms;">
-                            <h4 class="card-title pb-2" style="font-size: 1.15rem;">
-                                <span class="lang-ru">НИУ ИТМО (2025–2027)</span>
-                                <span class="lang-en d-none">ITMO University (2025–2027)</span>
-                            </h4>
-                            <p class="mb-3">
-                                <span class="lang-ru">Магистр, Проектирование и разработка систем ИИ.</span>
-                                <span class="lang-en d-none">Master's degree, Design and Development of AI Systems.</span>
-                            </p>
-                            <hr style="opacity: 0.15;">
-                            
-                            <h4 class="card-title pb-2" style="font-size: 1.15rem; margin-top: 1.5rem;">
-                                <span class="lang-ru">Университет «Дубна» (2021–2025)</span>
-                                <span class="lang-en d-none">Dubna State University (2021–2025)</span>
-                            </h4>
-                            <p class="mb-3">
-                                <span class="lang-ru">Бакалавр с отличием, Информатика и ВТ.</span>
-                                <span class="lang-en d-none">Bachelor's degree with honors, Computer Science and Engineering.</span>
-                            </p>
-                            <hr style="opacity: 0.15;">
-                            
-                            <h4 class="card-title pb-2" style="font-size: 1.15rem; margin-top: 1.5rem;">
-                                <span class="lang-ru">МФТИ (2024–2025)</span>
-                                <span class="lang-en d-none">MIPT (2024–2025)</span>
-                            </h4>
-                            <p class="mb-0">
-                                <span class="lang-ru">Диплом о проф. переподготовке, Специалист по анализу больших данных.</span>
-                                <span class="lang-en d-none">Professional retraining diploma, Big Data Analyst Specialist.</span>
-                            </p>
-                        </div>
-                    </section>
-                    
-                    <!-- Projects Section -->
-                    <section id="projects" class="content-section mb-3 d-flex flex-column">
-                        <div class="fade-in-up sticky-top bg-theme py-3 mb-3 border-2 border-bottom">
-                            <h2 class="mb-1">
-                                <span class="lang-ru">Проекты и Достижения</span>
-                                <span class="lang-en d-none">Projects & Achievements</span>
-                            </h2>
-                        </div>
-
-                        <!-- Project 1 -->
-                        <div class="content-card fade-in-up" style="transition-delay: 100ms;">
-                            <p class="card-meta">
-                                <span class="lang-ru">НАУЧНО-ИССЛЕДОВАТЕЛЬСКАЯ РАБОТА · 2025</span>
-                                <span class="lang-en d-none">RESEARCH & DEVELOPMENT · 2025</span>
-                            </p>
-                            <h3 class="card-title pb-2">
-                                <span class="lang-ru">Система генерации текстовых миров (Quip-Quill)</span>
-                                <span class="lang-en d-none">Text-Based World Generation System (Quip-Quill)</span>
-                            </h3>
-                            <p>
-                                <span class="lang-ru">Разработал прототип модульной платформы для интерактивных текстовых игр с мультиагентным подходом (LangGraph) и гибридной памятью (Neo4j + ChromaDB). Проект лег в основу магистерской диссертации.</span>
-                                <span class="lang-en d-none">Developed a prototype of a modular platform for interactive text-based games using a multi-agent approach (LangGraph) and hybrid memory (Neo4j + ChromaDB). This research forms the basis of my Master's thesis.</span>
-                            </p>
-                            <a href="https://github.com/QuipQuill/quip-quill" target="_blank" class="card-link">
-                                <span class="lang-ru">Посмотреть на GitHub <i class="fas fa-arrow-right"></i></span>
-                                <span class="lang-en d-none">View on GitHub <i class="fas fa-arrow-right"></i></span>
-                            </a>
-                        </div>
-
-                        <!-- Project 2 -->
-                        <div class="content-card fade-in-up" style="transition-delay: 200ms;">
-                            <p class="card-meta">
-                                <span class="lang-ru">ДОСТИЖЕНИЕ · 2025</span>
-                                <span class="lang-en d-none">ACHIEVEMENT · 2025</span>
-                            </p>
-                            <h3 class="card-title pb-2">
-                                <span class="lang-ru">Финалист «Я — профессионал»</span>
-                                <span class="lang-en d-none">Finalist of "I am a Professional" Contest</span>
-                            </h3>
-                            <p class="mb-0">
-                                <span class="lang-ru">Вышел в финал всероссийского студенческого конкурса по направлениям "Искусственный интеллект" и "Программная инженерия".</span>
-                                <span class="lang-en d-none">Reached the finals of the All-Russian Student Contest in "Artificial Intelligence" and "Software Engineering" tracks.</span>
-                            </p>
-                        </div>
-
-                        <!-- Project 3 -->
-                        <div class="content-card fade-in-up" style="transition-delay: 200ms;">
-                            <p class="card-meta">
-                                <span class="lang-ru">ЛИЧНЫЙ ПРОЕКТ · 2025</span>
-                                <span class="lang-en d-none">PERSONAL PROJECT · 2025</span>
-                            </p>
-                            <h3 class="card-title pb-2">
-                                <span class="lang-ru">RL-агент для игры «Рэндзю»</span>
-                                <span class="lang-en d-none">RL Agent for "Renju" Game</span>
-                            </h3>
-                            <p>
-                                <span class="lang-ru">Агент на основе Deep Q-learning с приоритетным воспроизведением опыта. Включает веб-интерфейс для визуализации поведения и метрик обучения.</span>
-                                <span class="lang-en d-none">A reinforcement learning agent based on Deep Q-learning with prioritized experience replay. Features a web UI to visualize agent performance and training metrics.</span>
-                            </p>
-                            <a href="https://github.com/Bataevk" target="_blank" class="card-link">
-                                <span class="lang-ru">Репозиторий <i class="fas fa-arrow-right"></i></span>
-                                <span class="lang-en d-none">Repository <i class="fas fa-arrow-right"></i></span>
-                            </a>
-                        </div>
-                        
-                        <!-- Project 4 -->
-                        <div class="content-card fade-in-up" style="transition-delay: 300ms;">
-                            <p class="card-meta">
-                                <span class="lang-ru">КЕЙС · 2024</span>
-                                <span class="lang-en d-none">CASE STUDY · 2024</span>
-                            </p>
-                            <h3 class="card-title pb-2">
-                                <span class="lang-ru">GraphRAG как долговременная память для LLM-агента</span>
-                                <span class="lang-en d-none">GraphRAG as Long-Term Memory for LLM Agent</span>
-                            </h3>
-                            <p class="mb-0">
-                                <span class="lang-ru">На летней школе от AIRI реализовал PoC-решение, сравнив эффективность GraphRAG с классическим RAG. Результаты показали превосходство графового подхода в задачах, требующих сохранения сложного контекста.</span>
-                                <span class="lang-en d-none">At the AIRI Summer School, developed a PoC comparing GraphRAG effectiveness with classic RAG. Results showcased the clear superiority of the graph-based approach in handling complex contexts.</span>
-                            </p>
-                        </div>
-                    </section>
-
-                    <!-- Skills Section -->
-                    <section id="skills" class="content-section">
-                        <div class="fade-in-up sticky-top bg-theme py-3 mb-3 border-2 border-bottom">
-                            <h2 class="mb-1">
-                                <span class="lang-ru">Навыки</span>
-                                <span class="lang-en d-none">Skills</span>
-                            </h2>
-                        </div>
-
-                        <div class="content-card">
-                            <div class="skills-group">
-                                <h4>
-                                    <span class="lang-ru">Языки</span>
-                                    <span class="lang-en d-none">Languages</span>
-                                </h4>
-                                <span class="skill-badge">Python (Advanced)</span>
-                                <span class="skill-badge">C++</span>
-                                <span class="skill-badge">C#</span>
-                                <span class="skill-badge">HTML, JS, CSS</span>
-                            </div>
-                            <div class="skills-group">
-                                <h4>AI/ML</h4>
-                                <span class="skill-badge">PyTorch</span>
-                                <span class="skill-badge">TensorFlow</span>
-                                <span class="skill-badge">Scikit-learn</span>
-                                <span class="skill-badge">LangChain</span>
-                                <span class="skill-badge">LangGraph</span>
-                                <span class="skill-badge">LLM Fine-tuning</span>
-                                <span class="skill-badge">RAG</span>
-                                <span class="skill-badge">GraphRAG</span>
-                                <span class="skill-badge">Multi-agent systems</span>
-                            </div>
-                            <div class="skills-group">
-                                <h4>
-                                    <span class="lang-ru">Базы данных</span>
-                                    <span class="lang-en d-none">Databases</span>
-                                </h4>
-                                <span class="skill-badge">Neo4j</span>
-                                <span class="skill-badge">ChromaDB</span>
-                                <span class="skill-badge">PostgreSQL</span>
-                            </div>
-                            <div class="skills-group" style="margin-bottom: 0;">
-                                <h4>
-                                    <span class="lang-ru">Инструменты</span>
-                                    <span class="lang-en d-none">Tools</span>
-                                </h4>
-                                <span class="skill-badge">Docker</span>
-                                <span class="skill-badge">Git</span>
-                                <span class="skill-badge">FastAPI</span>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-
-                <!-- Personal Pane -->
-                <div id="personal" class="tab-pane">
-                    
-                    <!-- Teaching Experience Section -->
-                    <section id="teaching-experience" class="content-section mb-4">
-                         <h3 class="mb-3">
-                             <span class="lang-ru">Педагогический опыт</span>
-                             <span class="lang-en d-none">Teaching Experience</span>
-                         </h3>
-                         <div class="content-card">
-                             <p class="card-meta">
-                                 <span class="lang-ru">ОСЕНЬ 2024 - ЛЕТО 2025</span>
-                                 <span class="lang-en d-none">FALL 2024 - SUMMER 2025</span>
-                             </p>
-                             <h4 class="card-title pb-2">
-                                 <span class="lang-ru">Преподаватель Python | Школа «Алгоритмика»</span>
-                                 <span class="lang-en d-none">Python Teacher | Algorithmics School</span>
-                             </h4>
-                             <p class="mb-0">
-                                 <span class="lang-ru">Вел курсы по базовому и продвинутому Python. Помогал школьникам реализовывать проекты по анализу данных и машинному обучению.</span>
-                                 <span class="lang-en d-none">Taught foundational and advanced Python courses. Instructed and guided secondary school students in developing data analysis and machine learning projects.</span>
-                             </p>
-                         </div>
-                         <div class="content-card">
-                             <p class="card-meta">
-                                 <span class="lang-ru">ЛЕТО 2025</span>
-                                 <span class="lang-en d-none">SUMMER 2025</span>
-                             </p>
-                             <h4 class="card-title pb-2">
-                                 <span class="lang-ru">Преподаватель Летней Школы | Университет "Дубна"</span>
-                                 <span class="lang-en d-none">Summer School Instructor | Dubna State University</span>
-                             </h4>
-                             <p class="mb-0">
-                                 <span class="lang-ru">Провел интенсивный курс по основам классического RAG для старшеклассников.</span>
-                                 <span class="lang-en d-none">Conducted an intensive crash-course on classic RAG architecture foundations for high school students.</span>
-                             </p>
-                         </div>
-                    </section>
-
-                    <!-- Music Section -->
-                    <section id="music" class="content-section mb-4">
-                        <div class="fade-in-up sticky-top bg-theme py-3 mb-3 border-2 border-bottom">
-                            <h2 class="mb-1">
-                                <span class="lang-ru">Моя Музыка</span>
-                                <span class="lang-en d-none">My Music</span>
-                            </h2>
-                        </div>
-                        <div class="fade-in-up" style="transition-delay: 100ms;">
-                            <iframe frameborder="0" allow="clipboard-write" style="border:none;width:614px;height:100px;" class="w-100 mb-3" height="100" src="https://music.yandex.ru/iframe/album/34047320/track/133006465">Слушайте <a href="https://music.yandex.ru/track/133006465?utm_source=web&utm_medium=copy_link">Other Town</a> — <a href="https://music.yandex.ru/artist/23128039">Ilya Bataev</a> на Яндекс Музыке</iframe>
-                            <iframe frameborder="0" allow="clipboard-write" style="border:none;width:614px;height:100px;" class="w-100 mb-3" height="100" src="https://music.yandex.ru/iframe/album/33750924/track/132291549">Слушайте <a href="https://music.yandex.ru/track/132291549?utm_source=web&utm_medium=copy_link">Space Rain</a> — <a href="https://music.yandex.ru/artist/23128039">Ilya Bataev</a> на Яндекс Музыке</iframe>
-                            <iframe frameborder="0" allow="clipboard-write" style="border:none;width:614px;height:100px;" class="w-100" height="100" src="https://music.yandex.ru/iframe/album/33572301">Слушайте <a href="https://music.yandex.ru/album/33572301?utm_source=web&utm_medium=copy_link">Twilight Forest</a> — <a href="https://music.yandex.ru/artist/23128039">Ilya Bataev</a> на Яндекс Музыке</iframe>
-                        </div>
-                    </section>
-
-                    <!-- Design Section -->
-                    <section id="design" class="content-section">
-                        <h3 class="mb-3">
-                            <span class="lang-ru">Дизайн (скоро)</span>
-                            <span class="lang-en d-none">Design (Coming Soon)</span>
-                        </h3>
-                        <div class="content-card">
-                            <p class="text-center card-meta mb-0 fs-6">
-                                <span class="lang-ru">Здесь скоро появятся примеры моих дизайнерских работ и проектов.</span>
-                                <span class="lang-en d-none">Examples of my design works and visual arts projects will appear here soon.</span>
-                            </p>
-                        </div>
-                    </section>
-                </div>
-
-            </div>
-        </main>
+<section class="hero">
+  <div class="panel" aria-hidden="true">
+    <img class="ink i1" src="assets/img/ink-sky.png" alt=""><img class="ink i2" src="assets/img/ink-stones.png" alt=""><img class="ink i3" src="assets/img/ink-beach.png" alt="">
+    <span class="sun"></span>
+  </div>
+  <h1><span class="first"><span class="lang-ru">Илья</span><span class="lang-en">Ilya</span></span> <span class="sr"><span class="lang-ru">Батаев</span><span class="lang-en">Bataev</span></span></h1>
+  <div class="big" aria-hidden="true"><svg class="word lang-ru" viewBox="0 0 1000 250" preserveAspectRatio="none"><defs><clipPath id="ru0"><rect x="-100" y="0" width="1200" height="20.4"/></clipPath><clipPath id="ru1"><rect x="-100" y="20" width="1200" height="20.4"/></clipPath><clipPath id="ru2"><rect x="-100" y="40" width="1200" height="44.4"/></clipPath><clipPath id="ru3"><rect x="-100" y="84" width="1200" height="16.4"/></clipPath><clipPath id="ru4"><rect x="-100" y="100" width="1200" height="38.4"/></clipPath><clipPath id="ru5"><rect x="-100" y="138" width="1200" height="12.4"/></clipPath><clipPath id="ru6"><rect x="-100" y="150" width="1200" height="40.4"/></clipPath><clipPath id="ru7"><rect x="-100" y="190" width="1200" height="22.4"/></clipPath><clipPath id="ru8"><rect x="-100" y="212" width="1200" height="38.4"/></clipPath><text id="w-ru" class="glyphs" x="0" y="249" textLength="1000" lengthAdjust="spacingAndGlyphs">БАТАЕВ</text></defs><g class="strip" style="--a:0px;--b:0px;--c:12px"><use href="#w-ru" clip-path="url(#ru0)"/></g><g class="strip" style="--a:-30px;--b:0px;--c:0px"><use href="#w-ru" clip-path="url(#ru1)"/></g><g class="strip" style="--a:0px;--b:0px;--c:0px"><use href="#w-ru" clip-path="url(#ru2)"/></g><g class="strip" style="--a:0px;--b:-24px;--c:38px"><use href="#w-ru" clip-path="url(#ru3)"/></g><g class="strip" style="--a:0px;--b:0px;--c:0px"><use href="#w-ru" clip-path="url(#ru4)"/></g><g class="strip" style="--a:42px;--b:0px;--c:0px"><use href="#w-ru" clip-path="url(#ru5)"/></g><g class="strip" style="--a:0px;--b:0px;--c:0px"><use href="#w-ru" clip-path="url(#ru6)"/></g><g class="strip" style="--a:0px;--b:28px;--c:-24px"><use href="#w-ru" clip-path="url(#ru7)"/></g><g class="strip" style="--a:0px;--b:0px;--c:0px"><use href="#w-ru" clip-path="url(#ru8)"/></g></svg><svg class="word lang-en" viewBox="0 0 1000 250" preserveAspectRatio="none"><defs><clipPath id="en0"><rect x="-100" y="0" width="1200" height="20.4"/></clipPath><clipPath id="en1"><rect x="-100" y="20" width="1200" height="20.4"/></clipPath><clipPath id="en2"><rect x="-100" y="40" width="1200" height="44.4"/></clipPath><clipPath id="en3"><rect x="-100" y="84" width="1200" height="16.4"/></clipPath><clipPath id="en4"><rect x="-100" y="100" width="1200" height="38.4"/></clipPath><clipPath id="en5"><rect x="-100" y="138" width="1200" height="12.4"/></clipPath><clipPath id="en6"><rect x="-100" y="150" width="1200" height="40.4"/></clipPath><clipPath id="en7"><rect x="-100" y="190" width="1200" height="22.4"/></clipPath><clipPath id="en8"><rect x="-100" y="212" width="1200" height="38.4"/></clipPath><text id="w-en" class="glyphs" x="0" y="249" textLength="1000" lengthAdjust="spacingAndGlyphs">BATAEV</text></defs><g class="strip" style="--a:0px;--b:0px;--c:12px"><use href="#w-en" clip-path="url(#en0)"/></g><g class="strip" style="--a:-30px;--b:0px;--c:0px"><use href="#w-en" clip-path="url(#en1)"/></g><g class="strip" style="--a:0px;--b:0px;--c:0px"><use href="#w-en" clip-path="url(#en2)"/></g><g class="strip" style="--a:0px;--b:-24px;--c:38px"><use href="#w-en" clip-path="url(#en3)"/></g><g class="strip" style="--a:0px;--b:0px;--c:0px"><use href="#w-en" clip-path="url(#en4)"/></g><g class="strip" style="--a:42px;--b:0px;--c:0px"><use href="#w-en" clip-path="url(#en5)"/></g><g class="strip" style="--a:0px;--b:0px;--c:0px"><use href="#w-en" clip-path="url(#en6)"/></g><g class="strip" style="--a:0px;--b:28px;--c:-24px"><use href="#w-en" clip-path="url(#en7)"/></g><g class="strip" style="--a:0px;--b:0px;--c:0px"><use href="#w-en" clip-path="url(#en8)"/></g></svg></div>
+  <div class="me" role="img" aria-label="Илья Батаев" data-en="Ilya Bataev"></div>
+  <div class="hero-l">
+    <p class="role">AI Engineer</p>
+    <p class="intro"><span class="lang-ru">Строю стартапы и игры, проектирую AI‑системы, которые помнят и отвечают. А ещё мой AI‑пайплайн пересказывает манхву на YouTube.</span><span class="lang-en">I build startups and games and design AI systems that remember and answer back. My AI pipeline also retells manhwa on YouTube.</span></p>
+    <div class="cta">
+      <a class="btn solid" href="https://t.me/bis_job" target="_blank" rel="noopener"><span class="lang-ru">Пиши в TG</span><span class="lang-en">Text me on TG</span><svg><use href="#i-arrow"/></svg></a>
+      <a class="btn line" href="https://github.com/Bataevk" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
     </div>
-</div>
+  </div>
+  <dl class="hero-r">
+    <div><dt><span class="lang-ru">Основатель</span><span class="lang-en">Founder</span></dt><dd>Foolore</dd></div>
+    <div><dt><span class="lang-ru">Сооснователь</span><span class="lang-en">Co-founder</span></dt><dd>I&amp;I Technologies</dd></div>
+  </dl>
+</section>
 
-<script>
-    // --- Work Duration Engine ---
-    // Parses data-time="MM.YY-MM.YY" or data-time="MM.YY-now"
-    // and generates bilingual <span> children automatically.
-    // data-time-total="experience" sums all [data-time] inside #experience.
+<section id="startups" class="sec">
+  <header class="sec-head"><h2><span class="lang-ru"><span class="sr">Стартапы</span><span class="gl g1" aria-hidden="true">Стартапы</span><span class="gl g2" aria-hidden="true">Стартапы</span><span class="gl g3" aria-hidden="true">Стартапы</span></span><span class="lang-en"><span class="sr">Startups</span><span class="gl g1" aria-hidden="true">Startups</span><span class="gl g2" aria-hidden="true">Startups</span><span class="gl g3" aria-hidden="true">Startups</span></span></h2></header>
+  <div class="body">
+  <article class="foolore">
+    <a class="shot" href="https://foolore.ai" target="_blank" rel="noopener" aria-label="foolore.ai">
+      <img src="assets/img/foolore.webp" alt="Главная страница foolore.ai" data-en="foolore.ai home page" width="1920" height="1200" loading="lazy">
+    </a>
+    <div class="foolore-copy">
+      <h3 class="fl-name">Foolore<span>.ai</span></h3>
+      <p class="tag"><span class="lang-ru">Истории, которые отвечают.</span><span class="lang-en">Stories that answer back.</span></p>
+      <p><span class="lang-ru">Выбираешь книгу и входишь в неё. Пишешь своими словами, что делаешь, а мир отвечает и всё помнит: персонажи со своим характером, последствия, удача. «Дракула», «Алиса в Стране чудес» и другие миры.</span><span class="lang-en">Pick a book and walk in. Say what you do in your own words, and the world answers and remembers: characters with character, consequences, luck. Dracula, Alice in Wonderland and more.</span></p>
+      <ul class="facts">
+        <li><b><span class="lang-ru">Доступ</span><span class="lang-en">Access</span></b><span><span class="lang-ru">ранний, бесплатно</span><span class="lang-en">early, free</span></span></li>
+        <li><b><span class="lang-ru">Браузер</span><span class="lang-en">Browser</span></b><span><span class="lang-ru">уже работает</span><span class="lang-en">live now</span></span></li>
+        <li><b>iOS &amp; Android</b><span><span class="lang-ru">в тестировании</span><span class="lang-en">in testing</span></span></li>
+        <li><b><span class="lang-ru">Моя роль</span><span class="lang-en">My role</span></b><span><span class="lang-ru">основатель и основной разработчик</span><span class="lang-en">founder and lead developer</span></span></li>
+      </ul>
+      <a class="btn solid" href="https://foolore.ai" target="_blank" rel="noopener"><span class="lang-ru">Играть на foolore.ai</span><span class="lang-en">Play on foolore.ai</span><svg><use href="#i-out"/></svg></a>
+    </div>
+  </article>
+  <article class="company"><img class="ink" src="assets/img/ink-beach.png" alt="" loading="lazy">
+    <h3 class="co-name">I&amp;I Technologies</h3>
+    <p><span class="lang-ru">Сооснователь. Компания основана совместно с партнёром.</span><span class="lang-en">Co-founder. Company established jointly with a partner.</span></p>
+  </article>
+  </div>
+</section>
 
-    const MONTH_NAMES_RU = [
-        'ЯНВАРЬ','ФЕВРАЛЬ','МАРТ','АПРЕЛЬ','МАЙ','ИЮНЬ',
-        'ИЮЛЬ','АВГУСТ','СЕНТЯБРЬ','ОКТЯБРЬ','НОЯБРЬ','ДЕКАБРЬ'
-    ];
-    const MONTH_NAMES_EN = [
-        'JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE',
-        'JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'
-    ];
+<section id="games" class="sec">
+  <header class="sec-head"><h2><span class="lang-ru"><span class="sr">Игры</span><span class="gl g1" aria-hidden="true">Игры</span><span class="gl g2" aria-hidden="true">Игры</span><span class="gl g3" aria-hidden="true">Игры</span></span><span class="lang-en"><span class="sr">Games</span><span class="gl g1" aria-hidden="true">Games</span><span class="gl g2" aria-hidden="true">Games</span><span class="gl g3" aria-hidden="true">Games</span></span></h2></header>
+  <div class="body">
+  <div class="games">
+    <article class="game">
+      <span class="gnum">#1</span>
+      <h3 class="gname">Crumple Crew</h3>
+      <p class="gstatus"><span class="lang-ru">Активная разработка · демо скоро</span><span class="lang-en">In active development · demo soon</span></p>
+      <p class="gtxt"><span class="lang-ru">Настольная гонка с картами бонусов на бумажном поле. Играют компанией за одним экраном.</span><span class="lang-en">A board race with bonus cards on a paper world. Played together on one screen.</span></p>
+      <div class="trailer"><img src="assets/img/crumple-crew.webp" alt="Crumple Crew" width="1120" height="642" loading="lazy"><span class="tr-label"><span class="lang-ru">Трейлер скоро</span><span class="lang-en">Trailer soon</span></span></div>
+      <p class="platforms"><span>Steam</span><span>itch.io</span></p>
+    </article>
+    <article class="game">
+      <span class="gnum">#2</span>
+      <h3 class="gname">Fogfields</h3>
+      <p class="gstatus"><span class="lang-ru">Мобильная игра · в разработке</span><span class="lang-en">Mobile game · in development</span></p>
+      <p class="gtxt"><span class="lang-ru">Уютная головоломка: собираешь цифры в тумане, открываешь под ними землю и растишь на ней поселение.</span><span class="lang-en">A cozy puzzle: line up the numbers in the fog, uncover the land beneath and grow a settlement on it.</span></p>
+      <div class="phones">
+        <img src="assets/img/fogfields-2.webp" alt="Fogfields: поселение с дворцом и маяком" data-en="Fogfields: a settlement with a palace and a lighthouse" width="560" height="1213" loading="lazy">
+        <img src="assets/img/fogfields-1.webp" alt="Fogfields: поле цифр в тумане" data-en="Fogfields: a field of numbers in the fog" width="560" height="995" loading="lazy">
+        <img src="assets/img/fogfields-3.webp" alt="Fogfields: разноцветные дома жителей" data-en="Fogfields: colourful houses of the residents" width="560" height="1213" loading="lazy">
+      </div>
+    </article>
+  </div>
+  </div>
+</section>
 
-    // Parse "MM.YY" → { year: XXXX, month: 1-12 }
-    function parseMonthYear(token) {
-        const [mm, yy] = token.split('.');
-        const month = parseInt(mm, 10);
-        const year = 2000 + parseInt(yy, 10);
-        return { year, month };
-    }
+<section id="youtube" class="sec band">
+  <header class="sec-head"><h2><span class="lang-ru"><span class="sr">YouTube</span><span class="gl g1" aria-hidden="true">YouTube</span><span class="gl g2" aria-hidden="true">YouTube</span><span class="gl g3" aria-hidden="true">YouTube</span></span><span class="lang-en"><span class="sr">YouTube</span><span class="gl g1" aria-hidden="true">YouTube</span><span class="gl g2" aria-hidden="true">YouTube</span><span class="gl g3" aria-hidden="true">YouTube</span></span></h2></header>
+  <div class="body">
+  <div class="yt">
+    <div class="yt-copy">
+      <div class="yt-id"><img src="assets/img/yt-avatar.webp" alt="" width="360" height="360" loading="lazy"><h3 class="yt-name"><span class="lang-ru">Ленивая<br>вафля</span><span class="lang-en">Lazy<br>Waffle</span></h3></div>
+      <p><span class="lang-ru">Вам лень читать манхву. Мне лень её пересказывать. ИИ не умеет лениться — на нём всё и держится.</span><span class="lang-en">You’re too lazy to read manhwa. I’m too lazy to retell it. AI can’t be lazy, so it runs the whole thing.</span></p>
+      <p><span class="lang-ru">Пересказы длинных тайтлов с озвучкой и кадрами из оригинала. Сделано нейросетями под присмотром одной вафли.</span><span class="lang-en">Recaps of long titles with voice-over and original panels. Made by neural networks, supervised by one waffle.</span></p>
+      <a class="btn solid" href="https://www.youtube.com/@%D0%9B%D0%B5%D0%BD%D0%B8%D0%B2%D0%B0%D1%8F%D0%B2%D0%B0%D1%84%D0%BB%D1%8F" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg><span class="lang-ru">Смотреть на YouTube</span><span class="lang-en">Watch on YouTube</span></a>
+    </div>
+    <div class="thumbs">
+      <a href="https://www.youtube.com/watch?v=eYb_6ZUh_RI" target="_blank" rel="noopener"><img src="assets/img/yt-1.webp" alt="Злодей не по сценарию, главы 1–60" width="800" height="450" loading="lazy"></a><a href="https://www.youtube.com/watch?v=oc1y_fuOaXo" target="_blank" rel="noopener"><img src="assets/img/yt-2.webp" alt="Неудачник ест книги, главы 1–40" width="800" height="450" loading="lazy"></a><a href="https://www.youtube.com/watch?v=yQJB8ma5yyo" target="_blank" rel="noopener"><img src="assets/img/yt-3.webp" alt="Слабак разносит всех, когда напьётся, главы 1–15" width="800" height="450" loading="lazy"></a><a href="https://www.youtube.com/watch?v=ni_Khvi9aw8" target="_blank" rel="noopener"><img src="assets/img/yt-4.webp" alt="Сын рабов мечтает стать простолюдином, главы 1–15" width="800" height="450" loading="lazy"></a>
+    </div>
+  </div>
+  </div>
+</section>
 
-    // Difference in whole months (end inclusive: count full start month)
-    function diffMonths(start, end) {
-        return (end.year - start.year) * 12 + (end.month - start.month) + 1;
-    }
+<section id="work" class="sec">
+  <header class="sec-head"><h2><span class="lang-ru"><span class="sr">Опыт</span><span class="gl g1" aria-hidden="true">Опыт</span><span class="gl g2" aria-hidden="true">Опыт</span><span class="gl g3" aria-hidden="true">Опыт</span></span><span class="lang-en"><span class="sr">Work</span><span class="gl g1" aria-hidden="true">Work</span><span class="gl g2" aria-hidden="true">Work</span><span class="gl g3" aria-hidden="true">Work</span></span></h2></header>
+  <div class="body">
+  <p class="total" data-time-total="work"></p>
+  <ol class="jobs">
+    <li class="job">
+      <p class="when"><span class="now"><span class="lang-ru">сейчас</span><span class="lang-en">now</span></span><span data-time="10.25-now"></span></p>
+      <div class="job-body">
+        <h3><span class="lang-ru">AI-разработчик</span><span class="lang-en">AI Developer</span> <span class="co">Okkam</span></h3>
+        <p class="formal"><span class="lang-ru">Должность по договору: промпт-инженер</span><span class="lang-en">Contract title: Prompt Engineer</span></p>
+        <p><span class="lang-ru">Разработка AI-агентов и ответственность за продукты:</span><span class="lang-en">Development of AI agents, with responsibility for the following products:</span></p>
+        <ul class="duties">
+          <li><b>SAMBA</b><span><span class="lang-ru">агентный сервис для рекламных задач: сбор брифа, анализ конкурентов и аудитории, консультации по базе знаний</span><span class="lang-en">agent service for advertising tasks: brief collection, competitor and audience analysis, knowledge base consulting</span></span></li>
+          <li><b>A1</b><span><span class="lang-ru">агент для работы с данными: вопрос на обычном языке преобразуется в проверяемый SQL-запрос</span><span class="lang-en">data agent: a plain-language question is turned into a validated SQL query</span></span></li>
+          <li><b><span class="lang-ru">MCP-серверы</span><span class="lang-en">MCP servers</span></b><span><span class="lang-ru">инструменты, через которые агенты получают доступ к базам знаний и аналитике</span><span class="lang-en">tools that give the agents access to knowledge bases and analytics</span></span></li>
+          <li><b><span class="lang-ru">Биллинг</span><span class="lang-en">Billing</span></b><span><span class="lang-ru">учёт расходов на модели и инструменты, лимиты пользователей</span><span class="lang-en">tracking of model and tool costs, user limits</span></span></li>
+        </ul>
+        <p class="stack">LangGraph · MCP · RAG · FastAPI · PostgreSQL · RabbitMQ · Kubernetes</p>
+      </div>
+    </li>
+    <li class="job">
+      <p class="when" data-time="06.24-05.25"></p>
+      <div class="job-body">
+        <h3><span class="lang-ru">AI-разработчик</span><span class="lang-en">AI Developer</span> <span class="co">Nordavind</span></h3>
+        <p><span class="lang-ru">Ответственность за AI‑проекты в составе небольшой команды: ассистент «Ask Handy» и поиск по корпоративным документам на базе RAG.</span><span class="lang-en">Responsible for AI projects within a small team: the «Ask Handy» assistant and RAG-based search over corporate documents.</span></p>
+        <p class="stack">LangGraph · RAG · Query Chains · Neo4j · ChromaDB · FastAPI · Docker</p>
+      </div>
+    </li>
+    <li class="job">
+      <p class="when" data-time="06.19-08.21"></p>
+      <div class="job-body">
+        <h3><span class="lang-ru">Стажёр IT-отдела</span><span class="lang-en">IT Intern</span> <span class="co">Golibas Telecom</span></h3>
+        <p><span class="lang-ru">Первый опыт в IT: сетевая инфраструктура, основы администрирования и первые скрипты на Python.</span><span class="lang-en">First IT job: network infrastructure, administration basics and first Python automation scripts.</span></p>
+      </div>
+    </li>
+  </ol>
+  </div>
+</section>
 
-    // Format total months → human-readable string
-    function formatDuration(totalMonths, lang) {
-        const years  = Math.floor(totalMonths / 12);
-        const months = totalMonths % 12;
-        if (lang === 'ru') {
-            const yStr = years  > 0 ? `${years} ${pluralRu(years, 'ГОД','ГОДА','ЛЕТ')}` : '';
-            const mStr = months > 0 ? `${months} ${pluralRu(months, 'МЕС.','МЕС.','МЕС.')}` : '';
-            return [yStr, mStr].filter(Boolean).join(' И ');
-        } else {
-            const yStr = years  > 0 ? `${years} ${years  === 1 ? 'YEAR' : 'YEARS'}` : '';
-            const mStr = months > 0 ? `${months} ${months === 1 ? 'MONTH' : 'MONTHS'}` : '';
-            return [yStr, mStr].filter(Boolean).join(' & ');
-        }
-    }
+<section id="study" class="sec">
+  <header class="sec-head"><h2><span class="lang-ru"><span class="sr">Учёба и преподавание</span><span class="gl g1" aria-hidden="true">Учёба и преподавание</span><span class="gl g2" aria-hidden="true">Учёба и преподавание</span><span class="gl g3" aria-hidden="true">Учёба и преподавание</span></span><span class="lang-en"><span class="sr">Study &amp; teaching</span><span class="gl g1" aria-hidden="true">Study &amp; teaching</span><span class="gl g2" aria-hidden="true">Study &amp; teaching</span><span class="gl g3" aria-hidden="true">Study &amp; teaching</span></span></h2></header>
+  <div class="body">
+  <div class="cols">
+    <ul class="rows">
+      <li><span class="yr">2025–2026</span><h3><span class="lang-ru">НИУ ИТМО</span><span class="lang-en">ITMO University</span></h3><p><span class="lang-ru">Магистратура «Проектирование и разработка систем ИИ», обучение прекращено в апреле 2026</span><span class="lang-en">MSc in AI systems design, discontinued in April 2026</span></p></li>
+      <li><span class="yr">2021–2025</span><h3><span class="lang-ru">Университет «Дубна»</span><span class="lang-en">Dubna State University</span></h3><p><span class="lang-ru">Бакалавр с отличием: информатика и ВТ</span><span class="lang-en">BSc with honors: computer science</span></p></li>
+      <li><span class="yr">2024–2025</span><h3><span class="lang-ru">МФТИ</span><span class="lang-en">MIPT</span></h3><p><span class="lang-ru">Переподготовка: анализ больших данных</span><span class="lang-en">Retraining: big data analysis</span></p></li>
+      <li><span class="yr">2023</span><h3><span class="lang-ru">Геймдизайн и разработка игр</span><span class="lang-en">Game design &amp; development</span></h3><p><span class="lang-ru">Повышение квалификации в университете «Дубна», 36 часов</span><span class="lang-en">Professional development course at Dubna State University, 36 hours</span></p><a class="doc" href="assets/img/gamedev-certificate.webp" target="_blank" rel="noopener"><span class="lang-ru">Удостоверение</span><span class="lang-en">Certificate</span><svg><use href="#i-out"/></svg></a></li>
+    </ul>
+    <ul class="rows">
+      <li><span class="yr"><span class="lang-ru">2024–2025</span><span class="lang-en">2024–2025</span></span><h3><span class="lang-ru">«Алгоритмика»</span><span class="lang-en">Algorithmics</span></h3><p><span class="lang-ru">Преподавание Python, руководство проектами школьников по анализу данных и ML</span><span class="lang-en">Python teaching, supervision of student data and ML projects</span></p></li>
+      <li><span class="yr"><span class="lang-ru">Лето 2025</span><span class="lang-en">Summer 2025</span></span><h3><span class="lang-ru">Летняя школа «Дубна»</span><span class="lang-en">Dubna summer school</span></h3><p><span class="lang-ru">Интенсив по классическому RAG для старшеклассников</span><span class="lang-en">Classic RAG crash course for high school students</span></p></li>
+    </ul>
+  </div>
+  </div>
+</section>
 
-    function pluralRu(n, one, few, many) {
-        const mod10 = n % 10, mod100 = n % 100;
-        if (mod10 === 1 && mod100 !== 11) return one;
-        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
-        return many;
-    }
+<section id="awards" class="sec">
+  <header class="sec-head"><h2><span class="lang-ru"><span class="sr">Достижения</span><span class="gl g1" aria-hidden="true">Достижения</span><span class="gl g2" aria-hidden="true">Достижения</span><span class="gl g3" aria-hidden="true">Достижения</span></span><span class="lang-en"><span class="sr">Achievements</span><span class="gl g1" aria-hidden="true">Achievements</span><span class="gl g2" aria-hidden="true">Achievements</span><span class="gl g3" aria-hidden="true">Achievements</span></span></h2></header>
+  <div class="body">
+  <ul class="wins">
+    <li><b><span class="lang-ru">Победитель</span><span class="lang-en">Winner</span></b><h3><span class="lang-ru">Хакатон DubnaTECH</span><span class="lang-en">DubnaTECH hackathon</span></h3><span>2024</span></li>
+    <li><b><span class="lang-ru">Финалист</span><span class="lang-en">Finalist</span></b><h3><span class="lang-ru">«Я — профессионал»</span><span class="lang-en">«I am a Professional»</span></h3><span><span class="lang-ru">2025, направления «ИИ» и «Программная инженерия»</span><span class="lang-en">2025, AI and software engineering tracks</span></span></li>
+    <li><b><span class="lang-ru">Финалист</span><span class="lang-en">Finalist</span></b><h3><span class="lang-ru">Олимпиада «Волга-IT»</span><span class="lang-en">Volga-IT olympiad</span></h3><span><span class="lang-ru">2023, ИИ и анализ данных</span><span class="lang-en">2023, AI and data analysis</span></span></li>
+    <li><b><span class="lang-ru">С отличием</span><span class="lang-en">With honors</span></b><h3><span class="lang-ru">Красный диплом</span><span class="lang-en">Bachelor’s degree</span></h3><span><span class="lang-ru">2025, университет «Дубна»</span><span class="lang-en">2025, Dubna State University</span></span></li>
+  </ul>
+  <p class="on-request"><span class="lang-ru">Дипломы и грамоты могут быть предоставлены по запросу.</span><span class="lang-en">Diplomas and certificates can be provided on request.</span></p>
+  </div>
+</section>
 
-    // Build the inner HTML for a single data-time element
-    function buildTimeSpans(dataTime) {
-        const now = new Date();
-        const currentMY = { year: now.getFullYear(), month: now.getMonth() + 1 };
+<section id="skills" class="sec">
+  <header class="sec-head"><h2><span class="lang-ru"><span class="sr">Скиллы</span><span class="gl g1" aria-hidden="true">Скиллы</span><span class="gl g2" aria-hidden="true">Скиллы</span><span class="gl g3" aria-hidden="true">Скиллы</span></span><span class="lang-en"><span class="sr">Skills</span><span class="gl g1" aria-hidden="true">Skills</span><span class="gl g2" aria-hidden="true">Skills</span><span class="gl g3" aria-hidden="true">Skills</span></span></h2></header>
+  <div class="body">
+  <div class="skills">
+    <span class="hot">Python</span><span>LangGraph</span><span class="hot">RAG</span><span>GraphRAG</span><span>LangChain</span>
+    <span class="hot">Multi-agent</span><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>LLM Fine-tuning</span>
+    <span>Neo4j</span><span>ChromaDB</span><span>PostgreSQL</span><span>FastAPI</span><span>Docker</span><span>Git</span>
+    <span>C++</span><span>C#</span><span>HTML / CSS / JS</span>
+  </div>
+  </div>
+</section>
 
-        const [rawStart, rawEnd] = dataTime.split('-');
-        const start = parseMonthYear(rawStart.trim());
-        const isNow = rawEnd.trim().toLowerCase() === 'now';
-        const end   = isNow ? currentMY : parseMonthYear(rawEnd.trim());
+</main>
 
-        const totalMonths = diffMonths(start, end);
-        const durationRu = formatDuration(totalMonths, 'ru');
-        const durationEn = formatDuration(totalMonths, 'en');
-
-        const startRu = `${MONTH_NAMES_RU[start.month - 1]} ${start.year}`;
-        const startEn = `${MONTH_NAMES_EN[start.month - 1]} ${start.year}`;
-        const endRu   = isNow ? 'СЕЙЧАС' : `${MONTH_NAMES_RU[end.month - 1]} ${end.year}`;
-        const endEn   = isNow ? 'PRESENT' : `${MONTH_NAMES_EN[end.month - 1]} ${end.year}`;
-
-        const labelRu = `${startRu} – ${endRu} (${durationRu})`;
-        const labelEn = `${startEn} – ${endEn} (${durationEn})`;
-
-        return `<span class="lang-ru">${labelRu}</span><span class="lang-en d-none">${labelEn}</span>`;
-    }
-
-    // Build total-experience label
-    function buildTotalSpans(sectionId) {
-        const section  = document.getElementById(sectionId);
-        if (!section) return '';
-
-        const now = new Date();
-        const currentMY = { year: now.getFullYear(), month: now.getMonth() + 1 };
-
-        let totalMonths = 0;
-        section.querySelectorAll('[data-time]').forEach(el => {
-            const [rawStart, rawEnd] = el.dataset.time.split('-');
-            const start   = parseMonthYear(rawStart.trim());
-            const isNow   = rawEnd.trim().toLowerCase() === 'now';
-            const end     = isNow ? currentMY : parseMonthYear(rawEnd.trim());
-            totalMonths  += diffMonths(start, end);
-        });
-
-        const durationRu = formatDuration(totalMonths, 'ru');
-        const durationEn = formatDuration(totalMonths, 'en');
-
-        return `<span class="lang-ru">СУММАРНЫЙ ОПЫТ: ${durationRu}</span><span class="lang-en d-none">TOTAL EXPERIENCE: ${durationEn}</span>`;
-    }
-
-    function initWorkDurations() {
-        // Fill individual data-time elements
-        document.querySelectorAll('[data-time]').forEach(el => {
-            el.innerHTML = buildTimeSpans(el.dataset.time);
-        });
-
-        // Fill total-experience summaries
-        document.querySelectorAll('[data-time-total]').forEach(el => {
-            el.innerHTML = buildTotalSpans(el.dataset.timeTotal);
-        });
-    }
-
-    // --- Global Multi-Language Handler ---
-    function setLanguage(lang) {
-        // Save choice to localStorage
-        localStorage.setItem('portfolio-lang', lang);
-
-        // Toggle active button state
-        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-        const activeBtn = document.getElementById(`btn-${lang}`);
-        if (activeBtn) activeBtn.classList.add('active');
-
-        // Toggle visibility of linguistic elements
-        if (lang === 'ru') {
-            document.querySelectorAll('.lang-ru').forEach(el => el.classList.remove('d-none'));
-            document.querySelectorAll('.lang-en').forEach(el => el.classList.add('d-none'));
-            document.documentElement.lang = 'ru';
-            document.title = "Илья Батаев | AI Engineer";
-        } else {
-            document.querySelectorAll('.lang-ru').forEach(el => el.classList.add('d-none'));
-            document.querySelectorAll('.lang-en').forEach(el => el.classList.remove('d-none'));
-            document.documentElement.lang = 'en';
-            document.title = "Ilya Bataev | AI Engineer";
-        }
-    }
-
-    // --- Automatic Language Detection on Init ---
-    function initLanguage() {
-        const savedLang = localStorage.getItem('portfolio-lang');
-        if (savedLang) {
-            setLanguage(savedLang);
-        } else {
-            const browserLang = navigator.language || navigator.userLanguage;
-            if (browserLang && browserLang.toLowerCase().startsWith('ru')) {
-                setLanguage('ru');
-            } else {
-                setLanguage('en');
-            }
-        }
-    }
-
-    // --- Subdued Floating Moon Textures Generator ---
-    function initMoonBackground() {
-        const container = document.createElement('div');
-        container.className = 'moon-bg-container';
-        document.body.appendChild(container);
-
-        function fillMoons() {
-            container.innerHTML = '';
-            // Density configurer based on window dimensions
-            const spacing = 140; // Spacing in pixels between icons
-            const cols = Math.ceil(window.innerWidth / spacing) + 1;
-            const rows = Math.ceil(window.innerHeight / spacing) + 1;
-
-            for (let r = 0; r < rows; r++) {
-                for (let c = 0; c < cols; c++) {
-                    const moon = document.createElement('i');
-                    moon.className = 'fa-solid fa-moon moon-texture-item';
-                    
-                    // Add micro-random displacements to organic-looking structure
-                    const offsetX = (Math.random() - 0.5) * 55;
-                    const offsetY = (Math.random() - 0.5) * 55;
-                    const rotation = Math.random() * 360;
-                    const scale = 0.75 + Math.random() * 0.45;
-
-                    moon.style.left = `${c * spacing + offsetX}px`;
-                    moon.style.top = `${r * spacing + offsetY}px`;
-                    moon.style.transform = `rotate(${rotation}deg) scale(${scale})`;
-                    container.appendChild(moon);
-                }
-            }
-        }
-
-        fillMoons();
-
-        // Optimized Resize Handler (Debounced)
-        let resizeTimer;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(fillMoons, 150);
-        });
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-        // Initialize Core Features
-        initWorkDurations(); // must run before initLanguage to generate spans first
-        initLanguage();
-        initMoonBackground();
-
-        // --- Animation on Scroll Script ---
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.05 });
-
-        const elements = document.querySelectorAll('.fade-in-up');
-        elements.forEach(el => observer.observe(el));
-
-        // --- Card Expansion Script ---
-        const expandableCards = document.querySelectorAll('#experience .content-card');
-        expandableCards.forEach(card => {
-            if (card.querySelector('.full-desc')) {
-                card.addEventListener('click', function() {
-                    expandableCards.forEach(otherCard => {
-                        if (otherCard !== this && otherCard.classList.contains('expanded')) {
-                            otherCard.classList.remove('expanded');
-                        }
-                    });
-                    this.classList.toggle('expanded');
-                });
-            }
-        });
-
-        // --- TABS SCRIPT ---
-        const tabsNav = document.querySelector('.tabs-nav');
-        const tabLinks = document.querySelectorAll('.tab-link');
-        const tabPanes = document.querySelectorAll('.tab-pane');
-        const tabsContent = document.querySelector('.tabs-content');
-
-        const switchTab = (targetTabId) => {
-            const currentActivePane = document.querySelector('.tab-pane.active');
-            const targetPane = document.getElementById(targetTabId);
-
-            if (currentActivePane === targetPane) {
-                return; // Guard statement: click on current active tab
-            }
-            
-            // Animate out the active panel
-            if (currentActivePane) {
-                currentActivePane.classList.add('exiting');
-                currentActivePane.addEventListener('transitionend', function handler() {
-                    this.removeEventListener('transitionend', handler);
-                    this.classList.remove('active', 'exiting');
-                });
-            }
-
-            // Animate in the target panel
-            if (targetPane) {
-                targetPane.classList.add('active', 'entering');
-                setTimeout(() => {
-                    targetPane.classList.remove('entering');
-                }, 15);
-            }
-
-            // Sync active states on navigational tabs
-            tabLinks.forEach(link => {
-                link.classList.toggle('active', link.dataset.tab === targetTabId);
-            });
-        };
-
-        // Tab click listener
-        tabsNav.addEventListener('click', (event) => {
-            if (event.target.classList.contains('tab-link')) {
-                const targetTabId = event.target.dataset.tab;
-                switchTab(targetTabId);
-            }
-        });
-
-        // --- Mobile Swipe Handler ---
-        let touchStartX = 0;
-        let touchEndX = 0;
-        const swipeThreshold = 55; // Minimum travel threshold for swipe recognition
-
-        tabsContent.addEventListener('touchstart', (event) => {
-            touchStartX = event.changedTouches[0].screenX;
-        }, { passive: true });
-
-        tabsContent.addEventListener('touchend', (event) => {
-            touchEndX = event.changedTouches[0].screenX;
-            handleSwipe();
-        });
-
-        const handleSwipe = () => {
-            const deltaX = touchEndX - touchStartX;
-            if (Math.abs(deltaX) < swipeThreshold) return;
-
-            const currentActiveLink = document.querySelector('.tab-link.active');
-            let currentActiveIndex = -1;
-            
-            tabLinks.forEach((link, index) => {
-                if (link === currentActiveLink) {
-                    currentActiveIndex = index;
-                }
-            });
-
-            let newIndex;
-            if (deltaX < 0) { // Swipe Left
-                newIndex = (currentActiveIndex + 1) % tabLinks.length;
-            } else { // Swipe Right
-                newIndex = (currentActiveIndex - 1 + tabLinks.length) % tabLinks.length;
-            }
-
-            const newTabId = tabLinks[newIndex].dataset.tab;
-            switchTab(newTabId);
-        };
-    });
-</script>
+<footer id="contact" class="outro">
+  <div class="outro-copy">
+    <h2><span class="lang-ru"><span class="sr">Есть идея?</span><span class="gl g1" aria-hidden="true">Есть идея?</span><span class="gl g2" aria-hidden="true">Есть идея?</span><span class="gl g3" aria-hidden="true">Есть идея?</span></span><span class="lang-en"><span class="sr">Got an idea?</span><span class="gl g1" aria-hidden="true">Got an idea?</span><span class="gl g2" aria-hidden="true">Got an idea?</span><span class="gl g3" aria-hidden="true">Got an idea?</span></span></h2>
+    <a class="btn solid" href="https://t.me/bis_job" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>@bis_job</a>
+    <div class="links">
+      <a href="https://github.com/Bataevk" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.youtube.com/@%D0%9B%D0%B5%D0%BD%D0%B8%D0%B2%D0%B0%D1%8F%D0%B2%D0%B0%D1%84%D0%BB%D1%8F" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:botai.i@yandex.ru">Email</a>
+    </div>
+    <p class="copy">© <span class="lang-ru">Илья Батаев</span><span class="lang-en">Ilya Bataev</span>, 2026. <span class="lang-ru">Моя локация: Батуми, Грузия</span><span class="lang-en">My location: Batumi, Georgia</span></p>
+  </div>
+  <div class="outro-art" aria-hidden="true"><img class="ink" src="assets/img/ink-sky.png" alt="" loading="lazy"><div class="back"></div></div>
+</footer>
 
 </body>
 </html>
