@@ -35,7 +35,8 @@ p, .duties li > span, .wins li > span { text-wrap: pretty; }
 
 /* top bar */
 .top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 28px; height: 54px; padding: 0 var(--edge); background: var(--bg); }
-.logo { display: inline-flex; align-items: center; min-width: 44px; height: 54px; font: 900 1.6rem/1 var(--display); color: var(--accent); }
+.logo { display: inline-flex; align-items: center; height: 54px; transition: transform 0.15s; }
+.logo:hover { transform: scale(1.08); }
 .nav { display: flex; gap: 24px; flex: 1; }
 .nav a { display: inline-flex; align-items: center; height: 54px; font: 800 1.05rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.05em; transition: color 0.15s; }
 .nav a:hover { color: var(--accent); }
