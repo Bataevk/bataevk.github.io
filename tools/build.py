@@ -325,7 +325,10 @@ def page():
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="{L('ru_RU', 'en_US')}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="{A}/img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="{A}/img/icon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="{A}/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#0d0c0b">
   <link rel="preload" href="{A}/fonts/fira-sans-extra-condensed-{font}-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{A}/img/me-glitch.webp" as="image">
