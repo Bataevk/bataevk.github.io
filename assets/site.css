@@ -27,6 +27,7 @@ p, .duties li > span, .wins li > span { text-wrap: pretty; }
 
 /* sliced titles */
 .gl { display: block; white-space: nowrap; }
+.gl::before { content: attr(data-t); }
 .gl + .gl { margin-top: -0.86em; }
 /* strips come from TITLE_STRIPS in build.py and move on the glitch clock */
 .gl { clip-path: inset(var(--t) -1em var(--u) -1em); transform: translateX(var(--a, 0)); }
@@ -39,8 +40,9 @@ p, .duties li > span, .wins li > span { text-wrap: pretty; }
 .nav a { display: inline-flex; align-items: center; height: 54px; font: 800 1.05rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.05em; transition: color 0.15s; }
 .nav a:hover { color: var(--accent); }
 .lang { display: flex; gap: 4px; margin-left: auto; }
-.lang button { border: 0; background: none; min-width: 40px; height: 44px; font: 800 1.05rem/1 var(--display); letter-spacing: 0.05em; color: var(--dim); }
-.lang button[aria-pressed='true'] { color: var(--white); }
+.lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 44px; font: 800 1.05rem/1 var(--display); letter-spacing: 0.05em; color: var(--dim); }
+.lang a:hover, .lang a[aria-current] { color: var(--white); }
+.lang a.hint { color: var(--accent); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px 12px; font: 900 1.25rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.03em; background: var(--accent); color: var(--bg); transition: background 0.15s, color 0.15s; }
 .btn svg { width: 18px; height: 18px; }
@@ -130,7 +132,7 @@ p, .duties li > span, .wins li > span { text-wrap: pretty; }
 
 .total { margin: 0 0 24px; font: 400 0.95rem/1.4 var(--body); color: var(--sun); }
 .job { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px 32px; padding: 32px 0; border-top: 4px solid var(--white); }
-.when { font: 400 0.85rem/1.5 var(--body); color: var(--dim); }
+.when { text-transform: uppercase; font: 400 0.85rem/1.5 var(--body); color: var(--dim); }
 .when .now { display: inline-block; margin-bottom: 8px; padding: 5px 9px 3px; background: var(--accent); color: var(--bg); font: 900 1.2rem/1 var(--display); text-transform: uppercase; }
 .when > span { display: block; }
 .when > .now { display: table; }

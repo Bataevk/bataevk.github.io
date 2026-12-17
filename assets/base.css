@@ -1,4 +1,4 @@
-/* Base: reset, language switch. */
+/* Base: reset. */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 html, body { overflow-x: clip; }
@@ -10,8 +10,6 @@ ul, ol { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 svg { flex: none; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-
-html[lang='ru'] .lang-en, html[lang='en'] .lang-ru { display: none !important; }
 
 section { scroll-margin-top: 70px; }
 

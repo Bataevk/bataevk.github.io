@@ -1,21 +1,29 @@
-# Builds index.html from the content below.
-# Usage: python3 tools/build.py   (edit the content here, not in index.html, then rebuild)
-import os, re
+# Builds index.html (Russian) and en/index.html (English), plus sitemap.xml and robots.txt.
+# Usage: python3 tools/build.py   (edit the content here, not in the html, then rebuild)
+# Each language has its own address: search engines index one language per page.
+import json, os, re, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-A = 'assets'
+SITE = 'https://bataevk.github.io'
+LANG, A = 'ru', 'assets'   # set per page in the loop at the bottom
 TG = 'https://t.me/bis_job'
 GH = 'https://github.com/Bataevk'
 FL = 'https://foolore.ai'
 YT = 'https://www.youtube.com/@%D0%9B%D0%B5%D0%BD%D0%B8%D0%B2%D0%B0%D1%8F%D0%B2%D0%B0%D1%84%D0%BB%D1%8F'
 DRIVE = 'https://drive.google.com/drive/folders/1vX9Awkf_83Oz_TfGdN15URZUiTn4Z7JE?usp=sharing'
 # four covers shown in the YouTube block, files yt-1..4.webp
-VIDEOS = [('eYb_6ZUh_RI', 'Злодей не по сценарию, главы 1–60'), ('oc1y_fuOaXo', 'Неудачник ест книги, главы 1–40'),
-          ('yQJB8ma5yyo', 'Слабак разносит всех, когда напьётся, главы 1–15'), ('ni_Khvi9aw8', 'Сын рабов мечтает стать простолюдином, главы 1–15')]
+VIDEOS = [('eYb_6ZUh_RI', 'Злодей не по сценарию, главы 1–60', 'Villain off the script, chapters 1–60'),
+          ('oc1y_fuOaXo', 'Неудачник ест книги, главы 1–40', 'The loser who eats books, chapters 1–40'),
+          ('yQJB8ma5yyo', 'Слабак разносит всех, когда напьётся, главы 1–15', 'The weakling who wins when drunk, chapters 1–15'),
+          ('ni_Khvi9aw8', 'Сын рабов мечтает стать простолюдином, главы 1–15', 'A slave’s son who dreams of being a commoner, chapters 1–15')]
 
 def L(ru, en=None):
-    if en is None:
-        return ru
-    return f'<span class="lang-ru">{ru}</span><span class="lang-en">{en}</span>'
+    return ru if en is None or LANG == 'ru' else en
+
+MONTHS = {'ru': 'янв фев мар апр май июн июл авг сен окт ноя дек'.split(), 'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()}
+
+def when(span):
+    one = lambda t: L('сейчас', 'now') if t == 'now' else f'{MONTHS[LANG][int(t[:2]) - 1]} 20{t[3:]}'
+    return ' — '.join(map(one, span.split('-')))
 
 # Title strips in em: top, bottom, then the x-shift in each of the three frames. The line box is 0.86em high.
 TITLE_STRIPS = [(-.3, .20, 0, 0, 0), (.20, .31, 0, -.13, 0), (.31, .53, 0, 0, 0), (.53, .63, .17, 0, -.11), (.63, 1.16, 0, 0, 0)]
@@ -24,22 +32,22 @@ def gl(t):
     out = f'<span class="sr">{t}</span>'
     for top, bottom, a, b, c in TITLE_STRIPS:
         move = f';--a:{a}em;--b:{b}em;--c:{c}em' if a or b or c else ''
-        out += f'<span class="gl{" m" if move else ""}" aria-hidden="true" style="--t:{top:g}em;--u:{.86 - bottom - .008:.3f}em{move}">{t}</span>'
+        out += f'<span class="gl{" m" if move else ""}" aria-hidden="true" data-t="{t}" style="--t:{top:g}em;--u:{.86 - bottom - .008:.3f}em{move}"></span>'
     return out
 
 def head(ru, en):
-    return f'<header class="sec-head"><h2>{L(gl(ru), gl(en))}</h2></header>'
+    return f'<header class="sec-head"><h2>{gl(L(ru, en))}</h2></header>'
 
 # The surname behind the figure: horizontal strips (top, bottom, x-shift in each of the three frames).
 # The frames change twice a second together with the photo, see "glitch clock" in site.css.
 STRIPS = [(0, 20, 0, 0, 12), (20, 40, -30, 0, 0), (40, 84, 0, 0, 0), (84, 100, 0, -24, 38), (100, 138, 0, 0, 0),
           (138, 150, 42, 0, 0), (150, 190, 0, 0, 0), (190, 212, 0, 28, -24), (212, 250, 0, 0, 0)]
 
-def word(text, lang):
-    defs = ''.join(f'<clipPath id="{lang}{i}"><rect x="-100" y="{a}" width="1200" height="{b - a + .4}"/></clipPath>' for i, (a, b, *_) in enumerate(STRIPS))
-    strips = ''.join(f'<g class="strip" style="--a:{x}px;--b:{y}px;--c:{z}px"><use href="#w-{lang}" clip-path="url(#{lang}{i})"/></g>' for i, (_, _, x, y, z) in enumerate(STRIPS))
-    return (f'<svg class="word lang-{lang}" viewBox="0 0 1000 250" preserveAspectRatio="none"><defs>{defs}'
-            f'<text id="w-{lang}" class="glyphs" x="0" y="249" textLength="1000" lengthAdjust="spacingAndGlyphs">{text}</text></defs>{strips}</svg>')
+def word(text):
+    defs = ''.join(f'<clipPath id="w{i}"><rect x="-100" y="{a}" width="1200" height="{b - a + .4}"/></clipPath>' for i, (a, b, *_) in enumerate(STRIPS))
+    strips = ''.join(f'<g class="strip" style="--a:{x}px;--b:{y}px;--c:{z}px"><use href="#w-name" clip-path="url(#w{i})"/></g>' for i, (_, _, x, y, z) in enumerate(STRIPS))
+    return (f'<svg class="word" viewBox="0 0 1000 250" preserveAspectRatio="none"><defs>{defs}'
+            f'<text id="w-name" class="glyphs" x="0" y="249" textLength="1000" lengthAdjust="spacingAndGlyphs">{text}</text></defs>{strips}</svg>')
 
 SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
@@ -52,17 +60,17 @@ SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 def body():
     return f'''
 <header class="top">
-  <a class="logo" href="#top" aria-label="Наверх" data-en="Back to top">{L('ИБ', 'IB')}</a>
-  <nav class="nav" aria-label="Разделы" data-en="Sections">
+  <a class="logo" href="#top" aria-label="{L('Наверх', 'Back to top')}">{L('ИБ', 'IB')}</a>
+  <nav class="nav" aria-label="{L('Разделы', 'Sections')}">
     <a href="#startups">{L('Стартапы', 'Startups')}</a>
     <a href="#games">{L('Игры', 'Games')}</a>
     <a href="#youtube">YouTube</a>
     <a href="#work">{L('Опыт', 'Work')}</a>
     <a href="#contact">{L('Связь', 'Contact')}</a>
   </nav>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="ru" aria-pressed="true">RU</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  <div class="lang">
+    <a href="{'./' if LANG == 'ru' else '../'}" lang="ru" hreflang="ru" aria-label="Русский"{' aria-current="page"' if LANG == 'ru' else ''}>RU</a>
+    <a href="{'en/' if LANG == 'ru' else './'}" lang="en" hreflang="en" aria-label="English"{' aria-current="page"' if LANG == 'en' else ''}>EN</a>
   </div>
 </header>
 
@@ -74,8 +82,8 @@ def body():
     <span class="sun"></span>
   </div>
   <h1><span class="first">{L('Илья', 'Ilya')}</span> <span class="sr">{L('Батаев', 'Bataev')}</span></h1>
-  <div class="big" aria-hidden="true">{word('БАТАЕВ', 'ru')}{word('BATAEV', 'en')}</div>
-  <div class="me" role="img" aria-label="Илья Батаев" data-en="Ilya Bataev"></div>
+  <div class="big" aria-hidden="true">{word(L('БАТАЕВ', 'BATAEV'))}</div>
+  <div class="me" role="img" aria-label="{L('Илья Батаев', 'Ilya Bataev')}"></div>
   <div class="hero-l">
     <p class="role">AI Engineer</p>
     <p class="intro">{L('Строю стартапы и игры, проектирую AI‑системы, которые помнят и отвечают. А ещё мой AI‑пайплайн пересказывает манхву на YouTube.',
@@ -96,7 +104,7 @@ def body():
   <div class="body">
   <article class="foolore">
     <a class="shot" href="{FL}" target="_blank" rel="noopener" aria-label="foolore.ai">
-      <img src="{A}/img/foolore.webp" alt="Главная страница foolore.ai" data-en="foolore.ai home page" width="1920" height="1200" loading="lazy">
+      <img src="{A}/img/foolore.webp" alt="{L('Главная страница foolore.ai', 'foolore.ai home page')}" width="1920" height="1200" loading="lazy">
     </a>
     <div class="foolore-copy">
       <h3 class="fl-name">Foolore<span>.ai</span></h3>
@@ -138,9 +146,9 @@ def body():
       <p class="gstatus">{L('Мобильная игра · в разработке', 'Mobile game · in development')}</p>
       <p class="gtxt">{L('Уютная головоломка: собираешь цифры в тумане, открываешь под ними землю и растишь на ней поселение.', 'A cozy puzzle: line up the numbers in the fog, uncover the land beneath and grow a settlement on it.')}</p>
       <div class="phones">
-        <img src="{A}/img/fogfields-2.webp" alt="Fogfields: поселение с дворцом и маяком" data-en="Fogfields: a settlement with a palace and a lighthouse" width="560" height="1213" loading="lazy">
-        <img src="{A}/img/fogfields-1.webp" alt="Fogfields: поле цифр в тумане" data-en="Fogfields: a field of numbers in the fog" width="560" height="995" loading="lazy">
-        <img src="{A}/img/fogfields-3.webp" alt="Fogfields: разноцветные дома жителей" data-en="Fogfields: colourful houses of the residents" width="560" height="1213" loading="lazy">
+        <img src="{A}/img/fogfields-2.webp" alt="{L('Fogfields: поселение с дворцом и маяком', 'Fogfields: a settlement with a palace and a lighthouse')}" width="560" height="1213" loading="lazy">
+        <img src="{A}/img/fogfields-1.webp" alt="{L('Fogfields: поле цифр в тумане', 'Fogfields: a field of numbers in the fog')}" width="560" height="995" loading="lazy">
+        <img src="{A}/img/fogfields-3.webp" alt="{L('Fogfields: разноцветные дома жителей', 'Fogfields: colourful houses of the residents')}" width="560" height="1213" loading="lazy">
       </div>
     </article>
   </div>
@@ -158,7 +166,7 @@ def body():
       <a class="btn solid" href="{YT}" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>{L('Смотреть на YouTube', 'Watch on YouTube')}</a>
     </div>
     <div class="thumbs">
-      {''.join(f'<a href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener"><img src="{A}/img/yt-{n}.webp" alt="{t}" width="800" height="450" loading="lazy"></a>' for n, (v, t) in enumerate(VIDEOS, 1))}
+      {''.join(f'<a href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener"><img src="{A}/img/yt-{n}.webp" alt="{L(*t)}" width="800" height="450" loading="lazy"></a>' for n, (v, *t) in enumerate(VIDEOS, 1))}
     </div>
   </div>
   </div>
@@ -170,7 +178,7 @@ def body():
   <p class="total" data-time-total="work"></p>
   <ol class="jobs">
     <li class="job">
-      <p class="when"><span class="now">{L('сейчас', 'now')}</span><span data-time="10.25-now"></span></p>
+      <p class="when"><span class="now">{L('сейчас', 'now')}</span><span data-time="10.25-now">{when("10.25-now")}</span></p>
       <div class="job-body">
         <h3>{L('AI-разработчик', 'AI Developer')} <span class="co">Okkam</span></h3>
         <p class="formal">{L('Должность по договору: промпт-инженер', 'Contract title: Prompt Engineer')}</p>
@@ -185,7 +193,7 @@ def body():
       </div>
     </li>
     <li class="job">
-      <p class="when" data-time="06.24-05.25"></p>
+      <p class="when" data-time="06.24-05.25">{when("06.24-05.25")}</p>
       <div class="job-body">
         <h3>{L('AI-разработчик', 'AI Developer')} <span class="co">Nordavind</span></h3>
         <p>{L('Ответственность за AI‑проекты в составе небольшой команды: ассистент «Ask Handy» и поиск по корпоративным документам на базе RAG.',
@@ -194,7 +202,7 @@ def body():
       </div>
     </li>
     <li class="job">
-      <p class="when" data-time="06.19-08.21"></p>
+      <p class="when" data-time="06.19-08.21">{when("06.19-08.21")}</p>
       <div class="job-body">
         <h3>{L('Стажёр IT-отдела', 'IT Intern')} <span class="co">Golibas Telecom</span></h3>
         <p>{L('Первый опыт в IT: сетевая инфраструктура, основы администрирования и первые скрипты на Python.', 'First IT job: network infrastructure, administration basics and first Python automation scripts.')}</p>
@@ -251,7 +259,7 @@ def body():
 
 <footer id="contact" class="outro">
   <div class="outro-copy">
-    <h2>{L(gl('Есть идея?'), gl('Got an idea?'))}</h2>
+    <h2>{gl(L('Есть идея?', 'Got an idea?'))}</h2>
     <a class="btn solid" href="{TG}" target="_blank" rel="noopener"><svg><use href="#i-telegram"/></svg>@bis_job</a>
     <div class="links">
       <a href="{GH}" target="_blank" rel="noopener">GitHub</a>
@@ -264,24 +272,58 @@ def body():
 </footer>
 '''
 
-PAGE = f'''<!DOCTYPE html>
-<html lang="ru">
+
+def person():
+    org = lambda name, url=None: {'@type': 'Organization', 'name': name, **({'url': url} if url else {})}
+    return json.dumps({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': page_url(LANG), 'inLanguage': LANG, 'mainEntity': {
+        '@type': 'Person', '@id': f'{SITE}/#person', 'name': L('Илья Батаев', 'Ilya Bataev'),
+        'alternateName': ['Илья Батаев', 'Батаев Илья', 'Ilya Bataev', 'Bataevk'], 'url': f'{SITE}/', 'image': f'{SITE}/assets/img/og.jpg',
+        'jobTitle': L('AI-разработчик', 'AI Engineer'), 'description': DESC[LANG],
+        'worksFor': org('Okkam'), 'affiliation': [org('Foolore', FL), org('I&I Technologies')],
+        'alumniOf': {'@type': 'CollegeOrUniversity', 'name': L('Университет «Дубна»', 'Dubna State University')},
+        'knowsAbout': ['LangGraph', 'RAG', 'Multi-agent systems', 'LLM', 'Python', L('Разработка игр', 'Game development')],
+        'sameAs': [GH, TG, YT]}}, ensure_ascii=False).replace('<', '\\u003c')
+
+def page_url(lang):
+    return f'{SITE}/' if lang == 'ru' else f'{SITE}/en/'
+
+TITLE = {'ru': 'Илья Батаев — AI-разработчик, основатель Foolore', 'en': 'Ilya Bataev — AI Engineer, Founder of Foolore'}
+DESC = {'ru': 'Илья Батаев, AI-разработчик: мультиагентные системы и RAG. Основатель Foolore, сооснователь I&I Technologies, автор игр Crumple Crew и Fogfields.',
+        'en': 'Ilya Bataev, AI engineer: multi-agent systems and RAG. Founder of Foolore, co-founder of I&I Technologies, maker of Crumple Crew and Fogfields.'}
+
+def page():
+    esc = lambda t: t.replace('&', '&amp;').replace('"', '&quot;')
+    title, desc, font = esc(TITLE[LANG]), esc(DESC[LANG]), L('cyrillic', 'latin')
+    og = f'{SITE}/assets/img/{L("og.jpg", "og-en.jpg")}'
+    return f'''<!DOCTYPE html>
+<html lang="{LANG}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Илья Батаев | AI Engineer</title>
-  <meta name="description" content="Илья Батаев: AI Engineer, основатель Foolore.ai, сооснователь I&amp;I Technologies, игры в разработке и YouTube-канал «Ленивая вафля».">
-  <meta property="og:title" content="Илья Батаев | AI Engineer">
-  <meta property="og:image" content="https://bataevk.github.io/assets/img/og.jpg">
-  <meta property="og:description" content="AI Engineer, основатель Foolore.ai, сооснователь I&amp;I Technologies. Стартапы, игры и YouTube.">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <link rel="canonical" href="{page_url(LANG)}">
+  <link rel="alternate" hreflang="ru" href="{page_url('ru')}">
+  <link rel="alternate" hreflang="en" href="{page_url('en')}">
+  <link rel="alternate" hreflang="x-default" href="{page_url('en')}">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="{page_url(LANG)}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:image" content="{og}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{L('ru_RU', 'en_US')}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{A}/img/icon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0d0c0b">
-  <link rel="preload" href="{A}/fonts/fira-sans-extra-condensed-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{A}/fonts/fira-sans-extra-condensed-{font}-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{A}/img/me-glitch.webp" as="image">
   <link rel="stylesheet" href="{A}/fonts.css">
   <link rel="stylesheet" href="{A}/base.css">
   <link rel="stylesheet" href="{A}/site.css">
   <script src="{A}/site.js" defer></script>
+  <script type="application/ld+json">{person()}</script>
 </head>
 <body>
 {SPRITE}
@@ -290,5 +332,16 @@ PAGE = f'''<!DOCTYPE html>
 </html>
 '''
 
-open(f'{R}/index.html', 'w', encoding='utf-8').write(re.sub(r'\n *<!--.*?-->','',PAGE,flags=re.S))  # comments stay in this file
+def put(path, text):
+    os.makedirs(os.path.dirname(f'{R}/{path}'), exist_ok=True)
+    open(f'{R}/{path}', 'w', encoding='utf-8').write(text)
+
+for LANG, A, path in (('ru', 'assets', 'index.html'), ('en', '../assets', 'en/index.html')):
+    put(path, re.sub(r'\n *<!--.*?-->', '', page(), flags=re.S))   # comments stay in this file
+
+alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{page_url(l)}"/>' for h, l in (('ru', 'ru'), ('en', 'en'), ('x-default', 'en')))
+today = datetime.date.today().isoformat()
+put('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+    + ''.join(f'\n  <url>\n    <loc>{page_url(l)}</loc>\n    <lastmod>{today}</lastmod>{alts}\n  </url>' for l in ('ru', 'en')) + '\n</urlset>\n')
+put('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {SITE}/sitemap.xml\n')
 print('built')
