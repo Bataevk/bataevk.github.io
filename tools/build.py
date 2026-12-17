@@ -302,6 +302,8 @@ def page():
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content="{desc}">
+  <meta name="google-site-verification" content="5FmSj3t4otWxib8zz_itQSgs6f2B27klmRjczwmj70Q">
+  <meta name="yandex-verification" content="e1a1df1f8a701386">
   <link rel="canonical" href="{page_url(LANG)}">
   <link rel="alternate" hreflang="ru" href="{page_url('ru')}">
   <link rel="alternate" hreflang="en" href="{page_url('en')}">
