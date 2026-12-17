@@ -162,7 +162,8 @@ p, .duties li > span, .wins li > span { text-wrap: pretty; }
 .wins b { display: block; font: 900 clamp(2rem, 3.4vw, 3.1rem)/0.86 var(--display); text-transform: uppercase; }
 .wins h3 { margin: 34px 0 6px; font-size: 1.5rem; line-height: 0.95; }
 .wins li > span { display: block; font: 400 0.82rem/1.45 var(--body); }
-.on-request { margin-top: 22px; color: var(--dim); }
+.drive { margin-top: 14px; font-size: 1.35rem; color: var(--accent); }
+.drive:hover { color: var(--sun); }
 
 .skills { display: flex; flex-wrap: wrap; gap: 4px 0; font: 900 clamp(2rem, 4.6vw, 4rem)/0.95 var(--display); text-transform: uppercase; }
 .skills span:not(:last-child)::after { content: '/'; margin: 0 0.22em; color: var(--line); }

@@ -7,6 +7,7 @@ TG = 'https://t.me/bis_job'
 GH = 'https://github.com/Bataevk'
 FL = 'https://foolore.ai'
 YT = 'https://www.youtube.com/@%D0%9B%D0%B5%D0%BD%D0%B8%D0%B2%D0%B0%D1%8F%D0%B2%D0%B0%D1%84%D0%BB%D1%8F'
+DRIVE = 'https://drive.google.com/drive/folders/1vX9Awkf_83Oz_TfGdN15URZUiTn4Z7JE?usp=sharing'
 # four covers shown in the YouTube block, files yt-1..4.webp
 VIDEOS = [('eYb_6ZUh_RI', 'Злодей не по сценарию, главы 1–60'), ('oc1y_fuOaXo', 'Неудачник ест книги, главы 1–40'),
           ('yQJB8ma5yyo', 'Слабак разносит всех, когда напьётся, главы 1–15'), ('ni_Khvi9aw8', 'Сын рабов мечтает стать простолюдином, главы 1–15')]
@@ -224,7 +225,7 @@ def body():
     <li><b>{L('Финалист', 'Finalist')}</b><h3>{L('Олимпиада «Волга-IT»', 'Volga-IT olympiad')}</h3><span>{L('2023, ИИ и анализ данных', '2023, AI and data analysis')}</span></li>
     <li><b>{L('С отличием', 'With honors')}</b><h3>{L('Красный диплом', 'Bachelor’s degree')}</h3><span>{L('2025, университет «Дубна»', '2025, Dubna State University')}</span></li>
   </ul>
-  <p class="on-request">{L('Дипломы и грамоты могут быть предоставлены по запросу.', 'Diplomas and certificates can be provided on request.')}</p>
+  <a class="doc drive" href="{DRIVE}" target="_blank" rel="noopener">{L('Дипломы и грамоты на Google Диске', 'Diplomas and certificates on Google Drive')}<svg><use href="#i-out"/></svg></a>
   </div>
 </section>
 
