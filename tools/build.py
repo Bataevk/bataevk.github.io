@@ -266,9 +266,9 @@ def body():
       <a href="{YT}" target="_blank" rel="noopener">YouTube</a>
       <a href="mailto:botai.i@yandex.ru">Email</a>
     </div>
-    <p class="copy">© {L('Илья Батаев', 'Ilya Bataev')}, 2026. {L('Моя локация: Батуми, Грузия', 'My location: Batumi, Georgia')}</p>
   </div>
-  <div class="outro-art" aria-hidden="true"><img class="ink" src="{A}/img/ink-sky.png" alt="" loading="lazy"><div class="back"></div></div>
+  <div class="outro-photo"><img src="{A}/img/sunset.webp" alt="{L('Илья Батаев на берегу моря на закате', 'Ilya Bataev by the sea at sunset')}" width="1200" height="1600" loading="lazy"></div>
+  <p class="copy">© {L('Илья Батаев', 'Ilya Bataev')}, 2026. {L('Моя локация: Батуми, Грузия', 'My location: Batumi, Georgia')}</p>
 </footer>
 '''
 
