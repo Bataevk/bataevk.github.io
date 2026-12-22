@@ -146,9 +146,9 @@ def body():
       <p class="gstatus">{L('Мобильная игра · в разработке', 'Mobile game · in development')}</p>
       <p class="gtxt">{L('Уютная головоломка: собираешь цифры в тумане, открываешь под ними землю и растишь на ней поселение.', 'A cozy puzzle: line up the numbers in the fog, uncover the land beneath and grow a settlement on it.')}</p>
       <div class="phones">
-        <img src="{A}/img/fogfields-2.webp" alt="{L('Fogfields: поселение с дворцом и маяком', 'Fogfields: a settlement with a palace and a lighthouse')}" width="560" height="1213" loading="lazy">
-        <img src="{A}/img/fogfields-1.webp" alt="{L('Fogfields: поле цифр в тумане', 'Fogfields: a field of numbers in the fog')}" width="560" height="995" loading="lazy">
-        <img src="{A}/img/fogfields-3.webp" alt="{L('Fogfields: разноцветные дома жителей', 'Fogfields: colourful houses of the residents')}" width="560" height="1213" loading="lazy">
+        <img src="{A}/img/fogfields-day.webp" alt="{L('Fogfields: деревня днём, дома и озеро', 'Fogfields: the village by day, houses and a lake')}" width="560" height="1182" loading="lazy">
+        <img src="{A}/img/fogfields-dusk.webp" alt="{L('Fogfields: сумерки, маяк с фонарём среди поля цифр', 'Fogfields: dusk, a lighthouse with a lantern in a field of numbers')}" width="560" height="1182" loading="lazy">
+        <img src="{A}/img/fogfields-night.webp" alt="{L('Fogfields: ночь в центре деревни', 'Fogfields: night in the village centre')}" width="560" height="1182" loading="lazy">
       </div>
     </article>
   </div>
