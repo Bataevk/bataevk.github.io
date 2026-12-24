@@ -43,13 +43,13 @@ p, .duties li > span, .wins li > span { text-wrap: pretty; }
 .lang { display: flex; gap: 4px; margin-left: auto; }
 .lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 44px; font: 800 1.05rem/1 var(--display); letter-spacing: 0.05em; color: var(--dim); }
 .lang a:hover, .lang a[aria-current] { color: var(--white); }
-.lang a.hint { color: var(--accent); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px 12px; font: 900 1.25rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.03em; background: var(--accent); color: var(--bg); transition: background 0.15s, color 0.15s; }
 .btn svg { width: 18px; height: 18px; }
 .btn:hover { background: var(--sun); }
 .btn.line { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
 .btn.line:hover { color: var(--sun); }
+.btn.more { margin-top: 48px; }
 
 /* ---------- glitch clock: three frames, half a second each ---------- */
 .strip { animation: slip 1.5s steps(1, end) infinite; transform: translateX(var(--a)); }
@@ -106,6 +106,7 @@ p, .duties li > span, .wins li > span { text-wrap: pretty; }
 #games .body::after { content: ''; position: absolute; right: -24px; bottom: 60px; width: 24px; height: 120px; background: var(--sun); }
 .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
 .game { display: flex; flex-direction: column; }
+.game + .game { align-self: end; } /* the shorter second game stands on the common bottom line, its heading comes down with it */
 .gnum { display: none; }
 .gname { font-size: clamp(3rem, 5.4vw, 4.8rem); }
 .gstatus { margin: 8px 0 16px; font: 400 0.9rem/1.4 var(--body); }
@@ -115,8 +116,8 @@ p, .duties li > span, .wins li > span { text-wrap: pretty; }
 .tr-label { position: absolute; left: -14px; bottom: 22px; background: var(--bg); color: var(--white); padding: 10px 14px 7px; font: 900 1.5rem/1 var(--display); text-transform: uppercase; }
 .platforms { display: flex; gap: 8px; margin-top: 16px; }
 .platforms span { padding: 8px 12px 6px; background: var(--bg); color: var(--white); font: 900 1.15rem/1 var(--display); text-transform: uppercase; }
-.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: auto; }
-.phones img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; border: 4px solid var(--bg); }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.phones img { width: 100%; height: auto; border: 4px solid var(--bg); }
 
 .band { margin-inline: 0; padding: 64px var(--edge); background: var(--sun); color: var(--bg); }
 .yt { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
@@ -191,6 +192,7 @@ p, .duties li > span, .wins li > span { text-wrap: pretty; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1024px) {
+  .links { gap: 0 16px; font-size: 1.45rem; } /* four links in one row */
   .hero { container-type: normal; height: auto; min-height: 0; max-height: none; padding-bottom: 8px; }
   .panel { inset: 62px 0 auto; height: 122vw; max-height: 900px; }
   .panel::before, .panel::after { display: none; }

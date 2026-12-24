@@ -7,6 +7,7 @@ SITE = 'https://bataevk.github.io'
 LANG, A = 'ru', 'assets'   # set per page in the loop at the bottom
 TG = 'https://t.me/bis_job'
 GH = 'https://github.com/Bataevk'
+ITCH = 'https://bis21.itch.io'
 FL = 'https://foolore.ai'
 YT = 'https://www.youtube.com/@%D0%9B%D0%B5%D0%BD%D0%B8%D0%B2%D0%B0%D1%8F%D0%B2%D0%B0%D1%84%D0%BB%D1%8F'
 DRIVE = 'https://drive.google.com/drive/folders/1vX9Awkf_83Oz_TfGdN15URZUiTn4Z7JE?usp=sharing'
@@ -146,12 +147,13 @@ def body():
       <p class="gstatus">{L('Мобильная игра · в разработке', 'Mobile game · in development')}</p>
       <p class="gtxt">{L('Уютная головоломка: собираешь цифры в тумане, открываешь под ними землю и растишь на ней поселение.', 'A cozy puzzle: line up the numbers in the fog, uncover the land beneath and grow a settlement on it.')}</p>
       <div class="phones">
-        <img src="{A}/img/fogfields-day.webp" alt="{L('Fogfields: деревня днём, дома и озеро', 'Fogfields: the village by day, houses and a lake')}" width="560" height="1182" loading="lazy">
-        <img src="{A}/img/fogfields-dusk.webp" alt="{L('Fogfields: сумерки, маяк с фонарём среди поля цифр', 'Fogfields: dusk, a lighthouse with a lantern in a field of numbers')}" width="560" height="1182" loading="lazy">
-        <img src="{A}/img/fogfields-night.webp" alt="{L('Fogfields: ночь в центре деревни', 'Fogfields: night in the village centre')}" width="560" height="1182" loading="lazy">
+        <img src="{A}/img/fogfields-day.webp" alt="{L('Fogfields: деревня днём, пряничные домики, грядки и кафе у озера', 'Fogfields: the village by day, gingerbread houses, garden beds and a cafe by the lake')}" width="560" height="1011" loading="lazy">
+        <img src="{A}/img/fogfields-dusk.webp" alt="{L('Fogfields: сумерки, амбар на берегу озера', 'Fogfields: dusk, a barn on the lake shore')}" width="560" height="1011" loading="lazy">
+        <img src="{A}/img/fogfields-night.webp" alt="{L('Fogfields: ночь, маяк среди тумана и цифр', 'Fogfields: night, a lighthouse among fog and numbers')}" width="560" height="1011" loading="lazy">
       </div>
     </article>
   </div>
+  <a class="btn line more" href="{ITCH}" target="_blank" rel="noopener">{L('Другие игры на itch.io', 'More games on itch.io')}<svg><use href="#i-out"/></svg></a>
   </div>
 </section>
 
@@ -264,6 +266,7 @@ def body():
     <div class="links">
       <a href="{GH}" target="_blank" rel="noopener">GitHub</a>
       <a href="{YT}" target="_blank" rel="noopener">YouTube</a>
+      <a href="{ITCH}" target="_blank" rel="noopener">itch.io</a>
       <a href="mailto:botai.i@yandex.ru">Email</a>
     </div>
   </div>
@@ -290,7 +293,7 @@ def person():
                   L('Победитель хакатона DubnaTECH, 2024', 'Winner of the DubnaTECH hackathon, 2024'),
                   L('Финалист олимпиады «Волга-IT», 2023: ИИ и анализ данных', 'Finalist of the Volga-IT olympiad, 2023: AI and data analysis')],
         'knowsAbout': ['LangGraph', 'RAG', 'Multi-agent systems', 'LLM', 'Python', L('Разработка игр', 'Game development')],
-        'sameAs': [GH, TG, YT]}}, ensure_ascii=False).replace('<', '\\u003c')
+        'sameAs': [GH, TG, YT, ITCH]}}, ensure_ascii=False).replace('<', '\\u003c')
 
 def page_url(lang):
     return f'{SITE}/' if lang == 'ru' else f'{SITE}/en/'
@@ -298,6 +301,31 @@ def page_url(lang):
 TITLE = {'ru': 'Илья Батаев — AI-разработчик, основатель Foolore', 'en': 'Ilya Bataev — AI Engineer, Founder of Foolore'}
 DESC = {'ru': 'Илья Батаев, AI-разработчик: мультиагентные системы и RAG. Основатель Foolore, сооснователь I&I Technologies, автор игр Crumple Crew и Fogfields.',
         'en': 'Ilya Bataev, AI engineer: multi-agent systems and RAG. Founder of Foolore, co-founder of I&I Technologies, maker of Crumple Crew and Fogfields.'}
+
+# Picks the language before anything is painted. Order: the visitor's own RU/EN click, then the browser's languages, then English.
+# Search robots are skipped: Googlebot runs scripts with an English browser and would never see the Russian page.
+# Both pages compute the same answer, so they cannot bounce a visitor back and forth.
+# Back, forward and reload are left alone: Back must open the page the visitor really came from.
+# A same-site referrer means a click on RU/EN, so the switch works even with storage blocked.
+LANG_JS = """(() => {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('.lang a');
+      try { if (a) localStorage.setItem('lang', a.lang); } catch {}
+    });
+    if (/bot|crawl|spider|slurp|google-inspectiontool|googleother|lighthouse|facebookexternalhit/i.test(navigator.userAgent)) return;
+    if (document.referrer.startsWith(location.origin + '/')) return;
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type !== 'navigate') return;
+    const root = document.documentElement;
+    let want;
+    try { want = localStorage.getItem('lang'); } catch {}
+    if (want !== 'ru' && want !== 'en') want = (navigator.languages || [navigator.language || '']).map((l) => l.slice(0, 2).toLowerCase()).find((l) => l === 'ru' || l === 'en') || 'en';
+    if (want === root.lang) return;
+    root.style.visibility = 'hidden';
+    setTimeout(() => { root.style.visibility = ''; }, 3000);
+    location.replace((want === 'en' ? 'en/' : '../') + location.search + location.hash);
+  })();"""
+
 
 def page():
     esc = lambda t: t.replace('&', '&amp;').replace('"', '&quot;')
@@ -307,6 +335,7 @@ def page():
 <html lang="{LANG}">
 <head>
   <meta charset="UTF-8">
+  <script>{LANG_JS}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content="{desc}">

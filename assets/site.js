@@ -22,7 +22,4 @@
   });
   const sum = document.querySelector('[data-time-total]');
   if (sum) sum.textContent = ru ? `В сумме ${dur(total)} опыта` : `${dur(total)} of experience`;
-
-  /* no redirects by browser language (they would hide one version from search robots): just point at the other one */
-  if ((navigator.language || '').toLowerCase().startsWith('ru') !== ru) document.querySelector('.lang a:not([aria-current])')?.classList.add('hint');
 })();
